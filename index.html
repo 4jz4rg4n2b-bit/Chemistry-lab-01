@@ -225,6 +225,56 @@ input.num { width: 130px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
 
+/* ---------- Dãy hoạt động hóa học ---------- */
+.series-host { margin-bottom: 14px; }
+.series-card summary { cursor: pointer; }
+.series-scroll { overflow-x: auto; padding-bottom: 6px; }
+.series-strip { display: grid; gap: 3px; min-width: 760px; }
+.series-strip .brace { font-size: 12px; text-align: center; padding: 4px 6px; border-radius: 8px 8px 0 0; grid-row: 1; line-height: 1.3; }
+.series-strip .brace.left { background: var(--warn-bg); color: var(--warn); border-bottom: 3px solid var(--warn); }
+.series-strip .brace.right { background: var(--brand-soft); color: var(--brand); border-bottom: 3px solid var(--brand); }
+.series-strip .brace.mid { background: var(--line); color: var(--ink); border-bottom: 3px solid var(--ink); }
+.s-cell { position: relative; border: 2px solid transparent; border-radius: 8px; padding: 4px 2px 16px; color: #fff; text-align: center; font: inherit; min-height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-shadow: 0 1px 2px rgba(0,0,0,.35); }
+.s-cell .s-sym { font-size: 17px; font-weight: 800; }
+.s-cell .s-name { font-size: 11px; }
+.s-cell .s-pins { position: absolute; bottom: 1px; left: 0; right: 0; font-size: 15px; text-shadow: none; background: transparent; }
+.s-cell .pin { background: #fff; border-radius: 10px; padding: 0 2px; margin: 0 1px; font-weight: 700; }
+.s-cell.lab { cursor: pointer; border-color: var(--ink); }
+.s-cell.lab:hover { transform: translateY(-2px); }
+.s-cell.sel { outline: 3px solid var(--focus); outline-offset: 1px; }
+.series-axis { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); margin: 6px 0; }
+.series-axis i { flex: 1; height: 2px; background: linear-gradient(90deg, var(--bad), var(--muted)); position: relative; }
+.series-status { margin: 8px 0 4px; font-size: 14px; }
+.small { font-size: 13px; }
+
+/* ---------- Khung dự đoán ---------- */
+.predict-card { margin-top: 12px; padding: 12px 14px; border: 2px dashed var(--brand); border-radius: 12px; background: var(--brand-soft); }
+.predict-card .pred-title { margin: 0 0 8px; text-transform: none; letter-spacing: 0; color: var(--ink); font-size: 16px; }
+.pred-form fieldset { border: 1px solid var(--line); border-radius: 10px; margin: 8px 0; padding: 6px 10px; background: var(--card); }
+.pred-form legend { font-weight: 700; padding: 0 6px; font-size: 14px; }
+.pred-form .opt { display: flex; gap: 8px; align-items: flex-start; padding: 4px 0; cursor: pointer; }
+.pred-form .eq-input, .pred-reflect { width: 100%; box-sizing: border-box; padding: 8px; border: 1px solid var(--line); border-radius: 8px; font: inherit; background: var(--card); color: var(--ink); }
+.pred-err { color: var(--bad); font-weight: 600; min-height: 1em; }
+.pred-locked { font-weight: 700; color: var(--ok); }
+.pred-sum { margin: 6px 0; padding-left: 18px; }
+.pred-score { display: inline-block; padding: 6px 12px; border-radius: 20px; font-weight: 700; margin-bottom: 8px; }
+.pred-score.good { background: var(--ok-bg); color: var(--ok); }
+.pred-score.mid { background: var(--warn-bg); color: var(--warn); }
+.pred-score.low { background: var(--bad-bg); color: var(--bad); }
+.pred-table, .nls-table { width: 100%; border-collapse: collapse; font-size: 14px; background: var(--card); }
+.pred-table th, .pred-table td, .nls-table th, .nls-table td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+.pred-table tr.ok td:last-child { color: var(--ok); font-weight: 700; }
+.pred-table tr.bad { background: var(--bad-bg); }
+.pred-table tr.bad td:last-child { color: var(--bad); font-weight: 700; }
+.pred-reason.ok { color: var(--ok); }
+.pred-toggle { display: inline-flex; gap: 6px; align-items: center; margin-top: 8px; font-size: 14px; }
+.pred-reflect-label { display: block; margin: 8px 0 4px; font-weight: 600; }
+.teacher .flow li { margin: 6px 0; }
+.table-wrap { overflow-x: auto; }
+
+.series-card .small { margin: 4px 0 0; }
+.series-card { padding: 8px 12px; }
+
 </style>
 </head>
 <body>
@@ -242,16 +292,17 @@ input.num { width: 130px; }
     <button role="tab" class="tab-btn" data-tab="practice" aria-selected="false">📝 Luyện tập</button>
     <button role="tab" class="tab-btn" data-tab="calc" aria-selected="false">🧮 Bài tập tính toán</button>
     <button role="tab" class="tab-btn" data-tab="progress" aria-selected="false">📊 Tiến độ</button>
+    <button role="tab" class="tab-btn" data-tab="teacher" aria-selected="false">🎓 Dành cho giáo viên</button>
   </nav>
 </header>
 
 <main id="main">
   <section id="tab-lab" class="tab-panel" role="tabpanel">
-    <details class="howto" open>
+    <details class="howto">
       <summary>Cách làm thí nghiệm</summary>
       <ol>
-        <li>Ở <b>khu vực 1</b>, kéo một kim loại và một dung dịch axit vào ống nghiệm (hoặc chọn ống, rồi chạm vào chất cần dùng).</li>
-        <li>Chỉnh lượng kim loại, thể tích, nồng độ và nhiệt độ; <b>dự đoán</b> hiện tượng.</li>
+        <li>Ở <b>khu vực 1</b>, kéo một kim loại và một dung dịch acid vào ống nghiệm (hoặc chọn ống, rồi chạm vào chất cần dùng).</li>
+        <li>Chỉnh lượng kim loại, thể tích, nồng độ và nhiệt độ; xem vị trí kim loại trong <b>dãy hoạt động hóa học</b>, rồi điền <b>khung dự đoán</b> và bấm <b>Khóa dự đoán</b>.</li>
         <li>Bấm <b>Bắt đầu phản ứng</b>, quan sát bàn thí nghiệm và đọc hiện tượng, phương trình, giải thích ở <b>khu vực 3</b>.</li>
         <li>Dùng 4 ống để so sánh. Khi ống kết thúc, bấm <b>Làm bài tập về thí nghiệm này</b>.</li>
       </ol>
@@ -262,6 +313,7 @@ input.num { width: 130px; }
   <section id="tab-practice" class="tab-panel" role="tabpanel" hidden></section>
   <section id="tab-calc" class="tab-panel" role="tabpanel" hidden></section>
   <section id="tab-progress" class="tab-panel" role="tabpanel" hidden></section>
+  <section id="tab-teacher" class="tab-panel" role="tabpanel" hidden></section>
 </main>
 
 <footer class="foot">
@@ -377,50 +429,50 @@ input.num { width: 130px; }
   /* Hằng số phân li nấc 2 của H2SO4 (HSO4- ⇌ H+ + SO4 2-), dùng để ước lượng [H+] trong mô phỏng */
   D.KA2 = 0.012;
 
-  /* Kim loại. M: khối lượng mol nguyên tử (g/mol); z: hóa trị của kim loại trong muối tạo thành với axit loãng
-     (Fe → Fe(II) vì H+ chỉ oxi hóa Fe lên Fe2+). reactive=false: không đẩy được H2 khỏi axit loãng. */
+  /* Kim loại. M: khối lượng mol nguyên tử (g/mol); z: hóa trị của kim loại trong muối tạo thành với acid loãng
+     (Fe → Fe(II) vì H+ chỉ oxi hóa Fe lên Fe2+). reactive=false: không đẩy được H2 khỏi acid loãng. */
   D.metals = {
-    Ca: { id: 'Ca', name: 'Canxi', symbol: 'Ca', M: 40, z: 2, reactive: true, color: '#e2ded3', dark: '#aaa597', look: 'mẩu kim loại màu trắng bạc, mềm' },
-    Mg: { id: 'Mg', name: 'Magie', symbol: 'Mg', M: 24, z: 2, reactive: true, color: '#cdd2d6', dark: '#8f979d', look: 'dải kim loại màu trắng bạc' },
-    Al: { id: 'Al', name: 'Nhôm', symbol: 'Al', M: 27, z: 3, reactive: true, color: '#e3e6e9', dark: '#aab0b5', look: 'lá kim loại màu trắng bạc' },
-    Zn: { id: 'Zn', name: 'Kẽm', symbol: 'Zn', M: 65, z: 2, reactive: true, color: '#b7c1cb', dark: '#7d8994', look: 'hạt kim loại màu xám xanh nhạt' },
-    Fe: { id: 'Fe', name: 'Sắt', symbol: 'Fe', M: 56, z: 2, reactive: true, color: '#8c8f94', dark: '#55585d', look: 'mạt sắt màu xám đen' },
-    Cu: { id: 'Cu', name: 'Đồng', symbol: 'Cu', M: 64, z: 2, reactive: false, color: '#cf7d50', dark: '#8f4d2a', look: 'mạt đồng màu đỏ nâu' }
+    Ca: { id: 'Ca', name: 'Calcium', symbol: 'Ca', M: 40, z: 2, reactive: true, color: '#e2ded3', dark: '#aaa597', look: 'mẩu kim loại màu trắng bạc, mềm' },
+    Mg: { id: 'Mg', name: 'Magnesium', symbol: 'Mg', M: 24, z: 2, reactive: true, color: '#cdd2d6', dark: '#8f979d', look: 'dải kim loại màu trắng bạc' },
+    Al: { id: 'Al', name: 'Aluminium', symbol: 'Al', M: 27, z: 3, reactive: true, color: '#e3e6e9', dark: '#aab0b5', look: 'lá kim loại màu trắng bạc' },
+    Zn: { id: 'Zn', name: 'Zinc', symbol: 'Zn', M: 65, z: 2, reactive: true, color: '#b7c1cb', dark: '#7d8994', look: 'hạt kim loại màu xám xanh nhạt' },
+    Fe: { id: 'Fe', name: 'Iron', symbol: 'Fe', M: 56, z: 2, reactive: true, color: '#8c8f94', dark: '#55585d', look: 'iron dạng mạt, màu xám đen' },
+    Cu: { id: 'Cu', name: 'Copper', symbol: 'Cu', M: 64, z: 2, reactive: false, color: '#cf7d50', dark: '#8f4d2a', look: 'copper dạng mạt, màu đỏ nâu' }
   };
   D.metalOrder = ['Ca', 'Mg', 'Al', 'Zn', 'Fe', 'Cu'];
 
-  /* Axit loãng. h: số nguyên tử H axit (coi phân li hoàn toàn khi tính hợp thức); M: g/mol */
+  /* Acid loãng. h: số nguyên tử H acid (coi phân li hoàn toàn khi tính hợp thức); M: g/mol */
   D.acids = {
-    HCl: { id: 'HCl', name: 'Axit clohiđric', short: 'HCl', formulaHtml: 'HCl', formulaText: 'HCl', h: 1, M: 36.5, anionMassPerCharge: 35.5, anionHtml: 'Cl<sup>−</sup>' },
-    H2SO4: { id: 'H2SO4', name: 'Axit sunfuric loãng', short: 'H₂SO₄ loãng', formulaHtml: 'H<sub>2</sub>SO<sub>4</sub>', formulaText: 'H2SO4', h: 2, M: 98, anionMassPerCharge: 48, anionHtml: 'SO<sub>4</sub><sup>2−</sup>' }
+    HCl: { id: 'HCl', name: 'Hydrochloric acid', short: 'HCl', formulaHtml: 'HCl', formulaText: 'HCl', h: 1, M: 36.5, anionMassPerCharge: 35.5, anionHtml: 'Cl<sup>−</sup>' },
+    H2SO4: { id: 'H2SO4', name: 'Sulfuric acid loãng', short: 'H₂SO₄ loãng', formulaHtml: 'H<sub>2</sub>SO<sub>4</sub>', formulaText: 'H2SO4', h: 2, M: 98, anionMassPerCharge: 48, anionHtml: 'SO<sub>4</sub><sup>2−</sup>' }
   };
   D.acidOrder = ['HCl', 'H2SO4'];
 
   /* Muối tạo thành. perMetal: số mol muối trên 1 mol kim loại. */
   D.salts = {
     Ca: {
-      HCl: { formulaHtml: 'CaCl<sub>2</sub>', formulaText: 'CaCl2', name: 'canxi clorua', M: 111, perMetal: 1 },
-      H2SO4: { formulaHtml: 'CaSO<sub>4</sub>', formulaText: 'CaSO4', name: 'canxi sunfat', M: 136, perMetal: 1 }
+      HCl: { formulaHtml: 'CaCl<sub>2</sub>', formulaText: 'CaCl2', name: 'calcium chloride', M: 111, perMetal: 1 },
+      H2SO4: { formulaHtml: 'CaSO<sub>4</sub>', formulaText: 'CaSO4', name: 'calcium sulfate', M: 136, perMetal: 1 }
     },
     Mg: {
-      HCl: { formulaHtml: 'MgCl<sub>2</sub>', formulaText: 'MgCl2', name: 'magie clorua', M: 95, perMetal: 1 },
-      H2SO4: { formulaHtml: 'MgSO<sub>4</sub>', formulaText: 'MgSO4', name: 'magie sunfat', M: 120, perMetal: 1 }
+      HCl: { formulaHtml: 'MgCl<sub>2</sub>', formulaText: 'MgCl2', name: 'magnesium chloride', M: 95, perMetal: 1 },
+      H2SO4: { formulaHtml: 'MgSO<sub>4</sub>', formulaText: 'MgSO4', name: 'magnesium sulfate', M: 120, perMetal: 1 }
     },
     Al: {
-      HCl: { formulaHtml: 'AlCl<sub>3</sub>', formulaText: 'AlCl3', name: 'nhôm clorua', M: 133.5, perMetal: 1 },
-      H2SO4: { formulaHtml: 'Al<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub>', formulaText: 'Al2(SO4)3', name: 'nhôm sunfat', M: 342, perMetal: 0.5 }
+      HCl: { formulaHtml: 'AlCl<sub>3</sub>', formulaText: 'AlCl3', name: 'aluminium chloride', M: 133.5, perMetal: 1 },
+      H2SO4: { formulaHtml: 'Al<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub>', formulaText: 'Al2(SO4)3', name: 'aluminium sulfate', M: 342, perMetal: 0.5 }
     },
     Zn: {
-      HCl: { formulaHtml: 'ZnCl<sub>2</sub>', formulaText: 'ZnCl2', name: 'kẽm clorua', M: 136, perMetal: 1 },
-      H2SO4: { formulaHtml: 'ZnSO<sub>4</sub>', formulaText: 'ZnSO4', name: 'kẽm sunfat', M: 161, perMetal: 1 }
+      HCl: { formulaHtml: 'ZnCl<sub>2</sub>', formulaText: 'ZnCl2', name: 'zinc chloride', M: 136, perMetal: 1 },
+      H2SO4: { formulaHtml: 'ZnSO<sub>4</sub>', formulaText: 'ZnSO4', name: 'zinc sulfate', M: 161, perMetal: 1 }
     },
     Fe: {
-      HCl: { formulaHtml: 'FeCl<sub>2</sub>', formulaText: 'FeCl2', name: 'sắt(II) clorua', M: 127, perMetal: 1 },
-      H2SO4: { formulaHtml: 'FeSO<sub>4</sub>', formulaText: 'FeSO4', name: 'sắt(II) sunfat', M: 152, perMetal: 1 }
+      HCl: { formulaHtml: 'FeCl<sub>2</sub>', formulaText: 'FeCl2', name: 'iron(II) chloride', M: 127, perMetal: 1 },
+      H2SO4: { formulaHtml: 'FeSO<sub>4</sub>', formulaText: 'FeSO4', name: 'iron(II) sulfate', M: 152, perMetal: 1 }
     }
   };
 
-  /* Oxit bazơ dùng cho bài toán kết hợp (Dạng 12). hPlus: số mol H+ cần cho 1 mol oxit */
+  /* Oxide base dùng cho bài toán kết hợp (Dạng 12). hPlus: số mol H+ cần cho 1 mol oxide */
   D.oxides = {
     Zn: { formulaHtml: 'ZnO', formulaText: 'ZnO', M: 81, hPlus: 2, metalPerOxide: 1 },
     Mg: { formulaHtml: 'MgO', formulaText: 'MgO', M: 40, hPlus: 2, metalPerOxide: 1 },
@@ -428,8 +480,8 @@ input.num { width: 130px; }
   };
 
   /* Động học mô phỏng (ĐỊNH TÍNH, tốc độ tương đối trong điều kiện chuẩn của mô phỏng: mẫu cùng dạng,
-     axit 1 M, 25 °C). kappa: mol·s⁻¹ trên mỗi (g^(2/3)·M H+). ind: thời gian “ủ” (giây mô phỏng) để axit
-     phá lớp oxit; coatLimit: tỉ lệ kim loại tối đa phản ứng được trước khi lớp muối ít tan bao kín mẫu. */
+     acid 1 M, 25 °C). kappa: mol·s⁻¹ trên mỗi (g^(2/3)·M H+). ind: thời gian “ủ” (giây mô phỏng) để acid
+     phá lớp oxide; coatLimit: tỉ lệ kim loại tối đa phản ứng được trước khi lớp muối ít tan bao kín mẫu. */
   D.kinetics = {
     HCl: {
       Ca: { kappa: 3.0e-3 }, Mg: { kappa: 1.0e-3 }, Al: { kappa: 5.0e-4, ind: 25 },
@@ -461,14 +513,14 @@ input.num { width: 130px; }
   D.why = {
     Ca: 'Ca đứng trước H trong dãy hoạt động hóa học và là kim loại rất mạnh nên nhường electron cho H<sup>+</sup> rất nhanh, phản ứng tỏa nhiều nhiệt (Ca còn tác dụng được với nước).',
     Mg: 'Mg đứng trước H trong dãy hoạt động hóa học nên bị H<sup>+</sup> oxi hóa thành Mg<sup>2+</sup>, giải phóng H<sub>2</sub>; phản ứng tỏa nhiệt.',
-    Al: 'Al đứng trước H nên đẩy được H<sub>2</sub>, nhưng bề mặt Al có lớp Al<sub>2</sub>O<sub>3</sub> mỏng, bền. Axit phải hòa tan lớp oxit này trước (Al<sub>2</sub>O<sub>3</sub> + 6H<sup>+</sup> → 2Al<sup>3+</sup> + 3H<sub>2</sub>O, không sinh khí) nên lúc đầu chưa thấy bọt khí.',
+    Al: 'Al đứng trước H nên đẩy được H<sub>2</sub>, nhưng bề mặt Al có lớp Al<sub>2</sub>O<sub>3</sub> mỏng, bền. Acid phải hòa tan lớp oxide này trước (Al<sub>2</sub>O<sub>3</sub> + 6H<sup>+</sup> → 2Al<sup>3+</sup> + 3H<sub>2</sub>O, không sinh khí) nên lúc đầu chưa thấy bọt khí.',
     Zn: 'Zn đứng trước H trong dãy hoạt động hóa học nên bị H<sup>+</sup> oxi hóa thành Zn<sup>2+</sup>; phản ứng xảy ra đều, chậm hơn Mg trong cùng điều kiện mô phỏng.',
     Fe: 'Fe đứng trước H nên đẩy được H<sub>2</sub>. H<sup>+</sup> là chất oxi hóa yếu chỉ đưa Fe lên Fe<sup>2+</sup> (không lên Fe<sup>3+</sup>), muối Fe(II) làm dung dịch có màu lục nhạt.',
-    Cu: 'Cu đứng sau H trong dãy hoạt động hóa học; H<sup>+</sup> của axit loãng (HCl, H<sub>2</sub>SO<sub>4</sub> loãng) không oxi hóa được Cu nên không có phản ứng.'
+    Cu: 'Cu đứng sau H trong dãy hoạt động hóa học; H<sup>+</sup> của acid loãng (HCl, H<sub>2</sub>SO<sub>4</sub> loãng) không oxi hóa được Cu nên không có phản ứng.'
   };
   D.whySpecial = {
-    'Ca|H2SO4': 'CaSO<sub>4</sub> ít tan nên kết tủa thành lớp rắn bao quanh mẫu Ca, ngăn axit tiếp xúc với kim loại → phản ứng chậm dần và có thể dừng sớm dù Ca còn dư.',
-    'Al|H2SO4': 'Trong cùng điều kiện, Al thường phản ứng chậm hơn với H<sub>2</sub>SO<sub>4</sub> loãng so với HCl vì ion Cl<sup>−</sup> phá lớp oxit hiệu quả hơn ion SO<sub>4</sub><sup>2−</sup>.',
+    'Ca|H2SO4': 'CaSO<sub>4</sub> ít tan nên kết tủa thành lớp rắn bao quanh mẫu Ca, ngăn acid tiếp xúc với kim loại → phản ứng chậm dần và có thể dừng sớm dù Ca còn dư.',
+    'Al|H2SO4': 'Trong cùng điều kiện, Al thường phản ứng chậm hơn với H<sub>2</sub>SO<sub>4</sub> loãng so với HCl vì ion Cl<sup>−</sup> phá lớp oxide hiệu quả hơn ion SO<sub>4</sub><sup>2−</sup>.',
     'Zn|H2SO4': 'Zn rất tinh khiết phản ứng với H<sub>2</sub>SO<sub>4</sub> loãng khá chậm; Zn thương phẩm có lẫn tạp chất thường phản ứng nhanh hơn.'
   };
 
@@ -482,24 +534,24 @@ input.num { width: 130px; }
     ],
     Mg: [
       ['Mg đứng trước H nên đẩy được H<sub>2</sub> ra khỏi dung dịch HCl và H<sub>2</sub>SO<sub>4</sub> loãng.', true, 'Mg đứng trước H trong dãy hoạt động hóa học.'],
-      ['Phản ứng của Mg với axit là phản ứng tỏa nhiệt.', true, 'Ống nghiệm nóng lên khi Mg tan.'],
+      ['Phản ứng của Mg với acid là phản ứng tỏa nhiệt.', true, 'Ống nghiệm nóng lên khi Mg tan.'],
       ['Trong phản ứng, Mg bị khử thành Mg<sup>2+</sup>.', false, 'Mg nhường electron nên bị oxi hóa thành Mg<sup>2+</sup>.'],
-      ['Khí thoát ra làm đục nước vôi trong.', false, 'Khí là H<sub>2</sub>, không phản ứng với nước vôi trong (khí làm đục nước vôi trong là CO<sub>2</sub>).']
+      ['Khí thoát ra làm đục dung dịch calcium hydroxide (nước vôi trong).', false, 'Khí là H<sub>2</sub>, không phản ứng với dung dịch calcium hydroxide (nước vôi trong) (khí làm đục dung dịch calcium hydroxide (nước vôi trong) là CO<sub>2</sub>).']
     ],
     Al: [
       ['Lúc đầu Al phản ứng ngay rất mạnh vì Al là kim loại hoạt động mạnh.', false, 'Lớp Al<sub>2</sub>O<sub>3</sub> bảo vệ làm phản ứng khởi đầu chậm.'],
-      ['Axit hòa tan lớp Al<sub>2</sub>O<sub>3</sub> trước mà không giải phóng khí H<sub>2</sub>.', true, 'Al<sub>2</sub>O<sub>3</sub> + 6HCl → 2AlCl<sub>3</sub> + 3H<sub>2</sub>O.'],
-      ['Muối thu được là AlCl<sub>3</sub> (với HCl) hoặc Al<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub> (với H<sub>2</sub>SO<sub>4</sub> loãng).', true, 'Nhôm có hóa trị III trong muối.'],
-      ['Trong muối tạo thành, nhôm có hóa trị II.', false, 'Nhôm có hóa trị III.']
+      ['Acid hòa tan lớp Al<sub>2</sub>O<sub>3</sub> trước mà không giải phóng khí H<sub>2</sub>.', true, 'Al<sub>2</sub>O<sub>3</sub> + 6HCl → 2AlCl<sub>3</sub> + 3H<sub>2</sub>O.'],
+      ['Muối thu được là AlCl<sub>3</sub> (với HCl) hoặc Al<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub> (với H<sub>2</sub>SO<sub>4</sub> loãng).', true, 'Aluminium có hóa trị III trong muối.'],
+      ['Trong muối tạo thành, aluminium có hóa trị II.', false, 'Aluminium có hóa trị III.']
     ],
     Zn: [
       ['Khí thoát ra là H<sub>2</sub>, không màu, không mùi.', true, 'Zn + 2H<sup>+</sup> → Zn<sup>2+</sup> + H<sub>2</sub>↑.'],
-      ['Dung dịch thu được có màu xanh lam.', false, 'Muối kẽm tan cho dung dịch không màu (màu xanh lam là của ion Cu<sup>2+</sup>).'],
+      ['Dung dịch thu được có màu xanh lam.', false, 'Muối zinc tan cho dung dịch không màu (màu xanh lam là của ion Cu<sup>2+</sup>).'],
       ['Zn bị oxi hóa thành Zn<sup>2+</sup>.', true, 'Zn → Zn<sup>2+</sup> + 2e.'],
       ['Tăng nhiệt độ thì tốc độ phản ứng giảm.', false, 'Tăng nhiệt độ làm tăng tốc độ phản ứng.']
     ],
     Fe: [
-      ['Fe tác dụng với HCl hoặc H<sub>2</sub>SO<sub>4</sub> loãng tạo muối sắt(II).', true, 'Fe + 2HCl → FeCl<sub>2</sub> + H<sub>2</sub>↑; Fe + H<sub>2</sub>SO<sub>4</sub> → FeSO<sub>4</sub> + H<sub>2</sub>↑.'],
+      ['Fe tác dụng với HCl hoặc H<sub>2</sub>SO<sub>4</sub> loãng tạo muối iron(II).', true, 'Fe + 2HCl → FeCl<sub>2</sub> + H<sub>2</sub>↑; Fe + H<sub>2</sub>SO<sub>4</sub> → FeSO<sub>4</sub> + H<sub>2</sub>↑.'],
       ['Phản ứng tạo FeCl<sub>3</sub> hoặc Fe<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub>.', false, 'H<sup>+</sup> chỉ oxi hóa Fe lên Fe<sup>2+</sup>.'],
       ['Dung dịch sau phản ứng có màu lục nhạt.', true, 'Ion Fe<sup>2+</sup> trong dung dịch có màu lục nhạt.'],
       ['Fe đứng sau H trong dãy hoạt động hóa học.', false, 'Fe đứng trước H nên phản ứng được.']
@@ -507,8 +559,8 @@ input.num { width: 130px; }
     Cu: [
       ['Cu không phản ứng với HCl và H<sub>2</sub>SO<sub>4</sub> loãng vì đứng sau H trong dãy hoạt động hóa học.', true, 'H<sup>+</sup> không oxi hóa được Cu.'],
       ['Có bọt khí H<sub>2</sub> thoát ra chậm trên bề mặt Cu.', false, 'Không có phản ứng nên không có khí.'],
-      ['Dung dịch chuyển sang màu xanh lam do tạo CuCl<sub>2</sub> hoặc CuSO<sub>4</sub>.', false, 'Cu không tan trong axit loãng khi không có chất oxi hóa mạnh.'],
-      ['Không thể dùng Cu để điều chế H<sub>2</sub> từ dung dịch axit loãng.', true, 'Cu không đẩy được H<sub>2</sub>; thường dùng Zn hoặc Fe.']
+      ['Dung dịch chuyển sang màu xanh lam do tạo CuCl<sub>2</sub> hoặc CuSO<sub>4</sub>.', false, 'Cu không tan trong acid loãng khi không có chất oxi hóa mạnh.'],
+      ['Không thể dùng Cu để điều chế H<sub>2</sub> từ dung dịch acid loãng.', true, 'Cu không đẩy được H<sub>2</sub>; thường dùng Zn hoặc Fe.']
     ]
   };
 
@@ -516,15 +568,15 @@ input.num { width: 130px; }
   D.explainBank = {
     Ca: {
       right: ['Ca đứng trước H trong dãy hoạt động hóa học nên đẩy được H<sub>2</sub>.', 'Phản ứng tỏa nhiều nhiệt nên ống nghiệm nóng lên.'],
-      wrong: ['Ca đứng sau H nên không tác dụng với axit.', 'Khí thoát ra là O<sub>2</sub> từ nước.', 'Dung dịch có màu xanh vì tạo Ca<sup>2+</sup>.']
+      wrong: ['Ca đứng sau H nên không tác dụng với acid.', 'Khí thoát ra là O<sub>2</sub> từ nước.', 'Dung dịch có màu xanh vì tạo Ca<sup>2+</sup>.']
     },
     Mg: {
       right: ['Mg đứng trước H trong dãy hoạt động hóa học.', 'Mg nhường electron cho H<sup>+</sup> tạo Mg<sup>2+</sup> và H<sub>2</sub>.'],
       wrong: ['Mg đứng sau H nên không phản ứng.', 'Khí thoát ra là Cl<sub>2</sub> hoặc SO<sub>2</sub>.', 'Mg bị khử nên khối lượng thanh Mg tăng.']
     },
     Al: {
-      right: ['Bề mặt nhôm có lớp Al<sub>2</sub>O<sub>3</sub> mỏng, bền, ngăn cách kim loại với axit.', 'Axit hòa tan Al<sub>2</sub>O<sub>3</sub> trước mà chưa sinh khí H<sub>2</sub>.'],
-      wrong: ['Nhôm đứng sau hiđro trong dãy hoạt động hóa học.', 'Phải đun nóng mạnh thì nhôm mới phản ứng được với axit loãng.', 'Khí đầu tiên thoát ra là hơi nước.']
+      right: ['Bề mặt aluminium có lớp Al<sub>2</sub>O<sub>3</sub> mỏng, bền, ngăn cách kim loại với acid.', 'Acid hòa tan Al<sub>2</sub>O<sub>3</sub> trước mà chưa sinh khí H<sub>2</sub>.'],
+      wrong: ['Aluminium đứng sau hydrogen trong dãy hoạt động hóa học.', 'Phải đun nóng mạnh thì aluminium mới phản ứng được với acid loãng.', 'Khí đầu tiên thoát ra là hơi nước.']
     },
     Zn: {
       right: ['Zn đứng trước H trong dãy hoạt động hóa học.', 'Zn bị oxi hóa thành Zn<sup>2+</sup> còn H<sup>+</sup> bị khử thành H<sub>2</sub>.'],
@@ -535,13 +587,52 @@ input.num { width: 130px; }
       wrong: ['Fe bị oxi hóa lên Fe<sup>3+</sup> nên dung dịch màu vàng nâu.', 'Fe đứng sau H nên không phản ứng.', 'Sản phẩm khí là SO<sub>2</sub> với H<sub>2</sub>SO<sub>4</sub> loãng.']
     },
     Cu: {
-      right: ['Cu đứng sau H trong dãy hoạt động hóa học.', 'Ion H<sup>+</sup> trong axit loãng không oxi hóa được Cu thành Cu<sup>2+</sup>.'],
-      wrong: ['Cu bị thụ động hóa bởi lớp oxit dày nên không tan.', 'Axit loãng quá yếu nên không phản ứng với bất kì kim loại nào.', 'Cu tan nhưng muối đồng tạo thành không màu.']
+      right: ['Cu đứng sau H trong dãy hoạt động hóa học.', 'Ion H<sup>+</sup> trong acid loãng không oxi hóa được Cu thành Cu<sup>2+</sup>.'],
+      wrong: ['Cu bị thụ động hóa bởi lớp oxide dày nên không tan.', 'Acid loãng quá yếu nên không phản ứng với bất kì kim loại nào.', 'Cu tan nhưng muối copper tạo thành không màu.']
     }
   };
 
-  /* Dãy hoạt động hóa học (trích) */
-  D.activitySeries = ['K', 'Na', 'Ba', 'Ca', 'Mg', 'Al', 'Zn', 'Fe', 'Ni', 'Sn', 'Pb', 'H', 'Cu', 'Ag', 'Hg', 'Au', 'Pt'];
+  /* Dãy hoạt động hóa học của kim loại (theo thứ tự giảm dần độ hoạt động hóa học), tên theo IUPAC.
+     Mốc quan trọng: H. Kim loại đứng trước H đẩy được H2 ra khỏi dung dịch acid loãng (HCl, H2SO4 loãng). */
+  D.series = [
+    { s: 'K', n: 'Potassium' }, { s: 'Na', n: 'Sodium' }, { s: 'Ca', n: 'Calcium' }, { s: 'Mg', n: 'Magnesium' },
+    { s: 'Al', n: 'Aluminium' }, { s: 'Zn', n: 'Zinc' }, { s: 'Fe', n: 'Iron' }, { s: 'Ni', n: 'Nickel' },
+    { s: 'Sn', n: 'Tin' }, { s: 'Pb', n: 'Lead' }, { s: 'H', n: 'Hydrogen' }, { s: 'Cu', n: 'Copper' },
+    { s: 'Ag', n: 'Silver' }, { s: 'Au', n: 'Gold' }
+  ];
+  D.activitySeries = D.series.map(function (x) { return x.s; });
+
+  /* ---- Khung dự đoán: các hiện tượng để học sinh chọn và kết quả chuẩn (điều kiện thường: acid ~1 M, 25 °C) ----
+     true = chắc chắn quan sát được; false = không quan sát được; null = không chấm (tùy điều kiện, lượng chất) */
+  D.predictObs = [
+    { id: 'gasNow', label: 'Có bọt khí thoát ra ngay khi cho kim loại vào acid' },
+    { id: 'gasLate', label: 'Lúc đầu chưa thấy khí, một lúc sau mới có bọt khí' },
+    { id: 'dissolve', label: 'Kim loại tan dần' },
+    { id: 'warm', label: 'Ống nghiệm nóng lên rõ rệt (phản ứng tỏa nhiệt mạnh)' },
+    { id: 'color', label: 'Dung dịch chuyển dần sang màu lục nhạt' },
+    { id: 'white', label: 'Có chất rắn màu trắng bám quanh mẫu kim loại, dung dịch hơi đục' },
+    { id: 'blue', label: 'Dung dịch chuyển sang màu xanh lam' },
+    { id: 'brown', label: 'Xuất hiện kết tủa màu nâu đỏ' },
+    { id: 'none', label: 'Không có hiện tượng gì' }
+  ];
+  D.predictReasons = [
+    { id: 'series', label: 'Vị trí của kim loại so với H trong dãy hoạt động hóa học' },
+    { id: 'look', label: 'Màu sắc, độ cứng hoặc vẻ ngoài của kim loại' },
+    { id: 'weight', label: 'Kim loại nặng hay nhẹ' },
+    { id: 'guess', label: 'Em chưa chắc, đoán thử' }
+  ];
+  (function () {
+    var base = { react: true, gasNow: true, gasLate: false, dissolve: true, warm: null, color: false, white: false, blue: false, brown: false, none: false };
+    function mk(o) { var r = {}; Object.keys(base).forEach(function (k) { r[k] = base[k]; }); Object.keys(o || {}).forEach(function (k) { r[k] = o[k]; }); return r; }
+    D.expect = {
+      Ca: { HCl: mk({ warm: true }), H2SO4: mk({ white: true, dissolve: null }) },
+      Mg: { HCl: mk({ warm: true }), H2SO4: mk({ warm: true }) },
+      Al: { HCl: mk({ gasNow: false, gasLate: true }), H2SO4: mk({ gasNow: false, gasLate: true }) },
+      Zn: { HCl: mk(), H2SO4: mk() },
+      Fe: { HCl: mk({ color: true }), H2SO4: mk({ color: true }) },
+      Cu: { HCl: mk({ react: false, gasNow: false, dissolve: false, warm: false, none: true }), H2SO4: mk({ react: false, gasNow: false, dissolve: false, warm: false, none: true }) }
+    };
+  })();
 
   CL.data = D;
 })(typeof window !== 'undefined' ? window : globalThis);
@@ -559,7 +650,7 @@ input.num { width: 130px; }
   function coefHtml(c) { return c === 1 ? '' : String(c); }
 
   /* ------------------------------------------------------------------ *
-   * 1. Phản ứng giữa một kim loại và một axit loãng                      *
+   * 1. Phản ứng giữa một kim loại và một acid loãng                      *
    * ------------------------------------------------------------------ */
   var cache = {};
   R.getReaction = function (metalId, acidId) {
@@ -620,11 +711,11 @@ input.num { width: 130px; }
       out.limiting = 'none';
       return out;
     }
-    var xiMetal = nM;                                  // mol kim loại có thể tan nếu đủ axit
+    var xiMetal = nM;                                  // mol kim loại có thể tan nếu đủ acid
     var xiAcid = nA * acid.h / metal.z;                // mol kim loại có thể tan nếu đủ kim loại
     var xi = Math.min(xiMetal, xiAcid);
     var rel = Math.abs(xiMetal - xiAcid) / Math.max(xiMetal, xiAcid, 1e-12);
-    out.limiting = rel < 0.02 ? 'both' : (xiMetal < xiAcid ? 'metal' : 'acid');  // 'metal' = kim loại hết, axit dư
+    out.limiting = rel < 0.02 ? 'both' : (xiMetal < xiAcid ? 'metal' : 'acid');  // 'metal' = kim loại hết, acid dư
     out.xi = xi;
     out.nH2 = xi * metal.z / 2;
     out.vH2L = out.nH2 * vm;
@@ -664,7 +755,7 @@ input.num { width: 130px; }
       out.push('Dung dịch vẫn trong suốt, không màu.');
       return out;
     }
-    if (f.induction) out.push('Chưa thấy bọt khí: lớp Al<sub>2</sub>O<sub>3</sub> bảo vệ bề mặt đang bị axit hòa tan trước.');
+    if (f.induction) out.push('Chưa thấy bọt khí: lớp Al<sub>2</sub>O<sub>3</sub> bảo vệ bề mặt đang bị acid hòa tan trước.');
     if (f.gas) {
       var s = tube.maxRate > 4e-4 ? 'rất nhiều, thoát mạnh' : (tube.maxRate > 1e-4 ? 'thoát đều' : 'nhỏ, thoát chậm');
       out.push('Có bọt khí không màu (H<sub>2</sub>) ' + s + '.');
@@ -673,11 +764,11 @@ input.num { width: 130px; }
     if (f.warm) out.push('Ống nghiệm nóng lên (phản ứng tỏa nhiệt).');
     if (f.green) out.push('Dung dịch chuyển dần sang màu lục nhạt (ion Fe<sup>2+</sup>).');
     if (f.white) out.push('Xuất hiện chất rắn màu trắng (CaSO<sub>4</sub> ít tan) bám quanh mẫu Ca, dung dịch hơi đục.');
-    if (f.stalled) out.push('Phản ứng chậm dần rồi dừng sớm dù Ca chưa tan hết: lớp CaSO<sub>4</sub> ngăn axit tiếp xúc với kim loại.');
+    if (f.stalled) out.push('Phản ứng chậm dần rồi dừng sớm dù Ca chưa tan hết: lớp CaSO<sub>4</sub> ngăn acid tiếp xúc với kim loại.');
     if (tube.status === 'done') {
-      if (tube.ended === 'acid') out.push('Bọt khí ngừng vì axit đã hết, kim loại còn dư.');
-      else if (tube.ended === 'metal') out.push('Kim loại tan hết, bọt khí ngừng; còn axit dư trong dung dịch.');
-      else if (tube.ended === 'both') out.push('Kim loại tan hết và axit cũng vừa hết; bọt khí ngừng.');
+      if (tube.ended === 'acid') out.push('Bọt khí ngừng vì acid đã hết, kim loại còn dư.');
+      else if (tube.ended === 'metal') out.push('Kim loại tan hết, bọt khí ngừng; còn acid dư trong dung dịch.');
+      else if (tube.ended === 'both') out.push('Kim loại tan hết và acid cũng vừa hết; bọt khí ngừng.');
     }
     return out;
   };
@@ -690,19 +781,19 @@ input.num { width: 130px; }
     var lines = [];
     if (!rx.occurs) {
       lines.push('Kết luận: ' + metal.symbol + ' không phản ứng với ' + acid.formulaHtml + ' loãng (' + metal.symbol + ' đứng sau H).');
-      lines.push('Muốn điều chế H<sub>2</sub> từ axit loãng cần dùng kim loại đứng trước H.');
+      lines.push('Muốn điều chế H<sub>2</sub> từ acid loãng cần dùng kim loại đứng trước H.');
       return lines;
     }
     var st = R.stoich({ metalId: tube.metalId, massG: tube.massG, acidId: tube.acidId, volMl: tube.volMl, conc: tube.conc });
     if (tube.ended === 'stalled') {
       lines.push('Kết luận: phản ứng bị cản trở bởi lớp CaSO<sub>4</sub> ít tan nên chỉ khoảng ' + U.fmt(100 * (1 - tube.nMetal / tube.nMetal0), 0) +
         '% lượng Ca đã tan trong thời gian mô phỏng; “khả năng phản ứng” khác với “tốc độ phản ứng”.');
-      lines.push('Nếu coi phản ứng xảy ra hoàn toàn (bài toán lí thuyết), kim loại dư/axit dư được tính theo PTHH ở trên.');
+      lines.push('Nếu coi phản ứng xảy ra hoàn toàn (bài toán lí thuyết), kim loại dư/acid dư được tính theo PTHH ở trên.');
       return lines;
     }
-    if (st.limiting === 'metal') lines.push('Kim loại hết, axit còn dư ' + U.fmt(st.acidLeft, 4) + ' mol.');
-    else if (st.limiting === 'acid') lines.push('Axit hết, kim loại còn dư ' + U.fmt(st.metalLeft, 4) + ' mol (' + U.fmt(st.metalLeft * metal.M, 3) + ' g).');
-    else lines.push('Kim loại và axit phản ứng vừa đủ (theo sai số cho phép).');
+    if (st.limiting === 'metal') lines.push('Kim loại hết, acid còn dư ' + U.fmt(st.acidLeft, 4) + ' mol.');
+    else if (st.limiting === 'acid') lines.push('Acid hết, kim loại còn dư ' + U.fmt(st.metalLeft, 4) + ' mol (' + U.fmt(st.metalLeft * metal.M, 3) + ' g).');
+    else lines.push('Kim loại và acid phản ứng vừa đủ (theo sai số cho phép).');
     lines.push('Số mol H<sub>2</sub> = ' + U.fmt(tube.nH2, 4) + ' mol → V = ' + U.fmt(tube.nH2 * D.VM.dkc * 1000, 1) + ' mL (25&nbsp;°C, 1 bar).');
     return lines;
   };
@@ -775,7 +866,7 @@ input.num { width: 130px; }
     t.nMetal0 = t.nMetal = t.massG / metal.M;
     t.nAcid0 = t.nAcid = t.conc * t.volMl / 1000;
     t.nH2 = 0; t.nSalt = 0; t.t = 0; t.rate = 0; t.maxRate = 0; t.heat = 0; t.ended = null;
-    t.flags = {};
+    t.flags = {}; t.tGas = null;      // tGas: thời điểm (giây mô phỏng) thấy khí lần đầu
     t.induction = (rx.occurs && rx.kin && rx.kin.ind) ? rx.kin.ind : 0;
     if (t.induction) t.flags.induction = true;
     t.status = 'running';
@@ -802,7 +893,7 @@ input.num { width: 130px; }
     var cAcid = t.nAcid / vL;
     var hp = R.hPlus(t.acidId, cAcid);
 
-    /* giai đoạn lớp oxit (Al): axit hòa tan Al2O3, chưa có khí */
+    /* giai đoạn lớp oxide (Al): acid hòa tan Al2O3, chưa có khí */
     if (t.induction > 0) {
       t.induction -= dt * hp * tf;
       t.rate = 0;
@@ -820,7 +911,7 @@ input.num { width: 130px; }
     var dn = Math.min(r * dt, t.nMetal, t.nAcid * acid.h / metal.z);
     var dnPhys = dn;                                   // lượng phản ứng theo động học (dùng cho tốc độ hiển thị)
 
-    /* axit gần hết: hoàn tất phần còn lại để tránh “kéo dài vô hạn” do [H+] → 0
+    /* acid gần hết: hoàn tất phần còn lại để tránh “kéo dài vô hạn” do [H+] → 0
        (bước hoàn tất này KHÔNG tính vào tốc độ hiển thị, tránh đỉnh giả) */
     var acidFrac = t.nAcid / t.nAcid0;
     if (acidFrac < 0.03 && coat > 0.03) dn = Math.min(t.nMetal, t.nAcid * acid.h / metal.z);
@@ -833,7 +924,7 @@ input.num { width: 130px; }
     if (t.rate > t.maxRate) t.maxRate = t.rate;
 
     /* cờ hiện tượng (một khi đã thấy thì giữ lại) */
-    if (t.rate > 2e-6) t.flags.gas = true;
+    if (t.rate > 2e-6) { t.flags.gas = true; if (t.tGas === null) t.tGas = t.t; }
     if ((t.nMetal0 - t.nMetal) / t.nMetal0 > 0.02) t.flags.dissolve = true;
     var heatTarget = Math.min(1, t.rate / 0.0015);
     t.heat += (heatTarget - t.heat) * Math.min(1, dt / 3);
@@ -1175,7 +1266,7 @@ input.num { width: 130px; }
   }
 
   /* ============================================================ *
-   * Dạng 1: một kim loại + axit vừa đủ (V H2, C% axit, C% muối)   *
+   * Dạng 1: một kim loại + acid vừa đủ (V H2, C% acid, C% muối)   *
    * ============================================================ */
   G[1] = function (opt) {
     opt = opt || {};
@@ -1201,7 +1292,7 @@ input.num { width: 130px; }
     var sol = p(nsub(mid) + ' = ' + f(m, 2) + ' : ' + M(mid) + ' = ' + f(n, 4) + ' mol.') + p('Phương trình hóa học:') + eqRows(mid, aid, n) +
       p('a) V<sub>H<sub>2</sub></sub> = ' + f(nH2, 4) + ' × ' + vmText(cond) + ' = <b>' + f(V, 3) + ' lít</b>.') +
       p('b) C%<sub>' + AC(aid).formulaHtml + '</sub> = (' + f(nA, 4) + ' × ' + AC(aid).M + ') : ' + mdd + ' × 100% = <b>' + f(cAcid, 2) + '%</b>.') +
-      p('m<sub>dd sau</sub> = m<sub>KL</sub> + m<sub>dd axit</sub> − m<sub>H<sub>2</sub></sub> = ' + f(m, 2) + ' + ' + mdd + ' − (' + f(nH2, 4) + ' × 2) = ' + f(mdds, 3) + ' gam.') +
+      p('m<sub>dd sau</sub> = m<sub>KL</sub> + m<sub>dd acid</sub> − m<sub>H<sub>2</sub></sub> = ' + f(m, 2) + ' + ' + mdd + ' − (' + f(nH2, 4) + ' × 2) = ' + f(mdds, 3) + ' gam.') +
       p('C%<sub>' + sl.formulaHtml + '</sub> = (' + f(nS, 4) + ' × ' + sl.M + ') : ' + f(mdds, 3) + ' × 100% ≈ <b>' + f(cSalt, 2) + '%</b>.');
     return {
       statement: stmt,
@@ -1271,12 +1362,12 @@ input.num { width: 130px; }
       parts: [numPart('m(muối)', 'gam', mSm, 2)],
       solution: p(nsub('H<sub>2</sub>') + ' = ' + f(Vv, cond === 'dkc' ? 3 : 2) + ' : ' + vmText(cond) + ' ≈ ' + f(nH2m, 3) + ' mol.') +
         p('Với ' + acidName(aid) + ' dư: ' + (aid === 'HCl' ? 'n<sub>Cl<sup>−</sup></sub> = 2n<sub>H<sub>2</sub></sub>' : 'n<sub>SO<sub>4</sub><sup>2−</sup></sub> = n<sub>H<sub>2</sub></sub>') + '.') +
-        p('m<sub>muối</sub> = m<sub>KL</sub> + m<sub>gốc axit</sub> = ' + f(mh, 2) + ' + ' + anion2 + ' × ' + f(nH2m, 3) + ' ≈ <b>' + f(mSm, 2) + ' gam</b>.')
+        p('m<sub>muối</sub> = m<sub>KL</sub> + m<sub>gốc acid</sub> = ' + f(mh, 2) + ' + ' + anion2 + ' × ' + f(nH2m, 3) + ' ≈ <b>' + f(mSm, 2) + ' gam</b>.')
     };
   };
 
   /* ============================================================ *
-   * Dạng 4: C% axit cho trước → khối lượng dd axit, C% muối       *
+   * Dạng 4: C% acid cho trước → khối lượng dd acid, C% muối       *
    * ============================================================ */
   G[4] = function (opt) {
     opt = opt || {};
@@ -1293,10 +1384,10 @@ input.num { width: 130px; }
     var mdds = m + mdd - 2 * nH2, cs = nS * sl.M / mdds * 100;
     return {
       statement: 'Cho <b>' + f(m, 2) + ' gam ' + mid + '</b> tác dụng vừa đủ với dung dịch ' + acidName(aid) + ' có nồng độ <b>' + f(cp, 2) + '%</b>.' +
-        '<br>a) Tính khối lượng dung dịch axit đã dùng.<br>b) Tính C% của muối trong dung dịch thu được.',
-      parts: [numPart('a) m(dd axit)', 'gam', mdd, 1), numPart('b) C% của ' + sl.name, '%', cs, 2)],
+        '<br>a) Tính khối lượng dung dịch acid đã dùng.<br>b) Tính C% của muối trong dung dịch thu được.',
+      parts: [numPart('a) m(dd acid)', 'gam', mdd, 1), numPart('b) C% của ' + sl.name, '%', cs, 2)],
       solution: p(nsub(mid) + ' = ' + f(m, 2) + ' : ' + M(mid) + ' = ' + f(n, 4) + ' mol.') + eqRows(mid, aid, n) +
-        p('a) m<sub>axit</sub> = ' + f(nA, 4) + ' × ' + AC(aid).M + ' = ' + f(nA * AC(aid).M, 3) + ' gam → m<sub>dd axit</sub> = ' + f(nA * AC(aid).M, 3) + ' : ' + f(cp, 2) + '% = <b>' + f(mdd, 1) + ' gam</b>.') +
+        p('a) m<sub>acid</sub> = ' + f(nA, 4) + ' × ' + AC(aid).M + ' = ' + f(nA * AC(aid).M, 3) + ' gam → m<sub>dd acid</sub> = ' + f(nA * AC(aid).M, 3) + ' : ' + f(cp, 2) + '% = <b>' + f(mdd, 1) + ' gam</b>.') +
         p('b) m<sub>dd sau</sub> = ' + f(m, 2) + ' + ' + f(mdd, 1) + ' − ' + f(2 * nH2, 3) + ' = ' + f(mdds, 3) + ' gam.') +
         p('C%<sub>' + sl.formulaHtml + '</sub> = (' + f(nS, 4) + ' × ' + sl.M + ') : ' + f(mdds, 3) + ' × 100% ≈ <b>' + f(cs, 2) + '%</b>.')
     };
@@ -1319,16 +1410,16 @@ input.num { width: 130px; }
     var m = U.round(n * M(mid), 2), nA = nAcidOf(n, mid, aid), nS = nSaltOf(n, mid, aid), sl = salt(mid, aid), cs = nS * 1000 / V;
     return {
       statement: 'Hòa tan hoàn toàn <b>' + f(m, 2) + ' gam ' + mid + '</b> vào <b>' + V + ' mL</b> dung dịch ' + acidName(aid) + ' vừa đủ. Coi thể tích dung dịch không đổi sau phản ứng.' +
-        '<br>a) Tính nồng độ mol của dung dịch axit.<br>b) Tính nồng độ mol của muối trong dung dịch sau phản ứng.',
+        '<br>a) Tính nồng độ mol của dung dịch acid.<br>b) Tính nồng độ mol của muối trong dung dịch sau phản ứng.',
       parts: [numPart('a) C<sub>M</sub> của ' + AC(aid).short, 'mol/L', cm, 2), numPart('b) C<sub>M</sub> của ' + sl.name, 'mol/L', cs, 3)],
       solution: p(nsub(mid) + ' = ' + f(m, 2) + ' : ' + M(mid) + ' = ' + f(n, 4) + ' mol.') + eqRows(mid, aid, n) +
-        p('a) C<sub>M</sub> axit = ' + f(nA, 4) + ' : ' + f(V / 1000, 3) + ' = <b>' + f(cm, 2) + ' M</b>.') +
+        p('a) C<sub>M</sub> acid = ' + f(nA, 4) + ' : ' + f(V / 1000, 3) + ' = <b>' + f(cm, 2) + ' M</b>.') +
         p('b) C<sub>M</sub> muối = ' + f(nS, 4) + ' : ' + f(V / 1000, 3) + ' = <b>' + f(cs, 3) + ' M</b> (V không đổi).')
     };
   };
 
   /* ============================================================ *
-   * Dạng 6: kim loại dư (axit hết)                                 *
+   * Dạng 6: kim loại dư (acid hết)                                 *
    * ============================================================ */
   G[6] = function (opt) {
     opt = opt || {};
@@ -1351,7 +1442,7 @@ input.num { width: 130px; }
         '<br>a) Tính thể tích khí H<sub>2</sub> thu được ' + D.GAS_LABEL[cond] + '.<br>b) Tính khối lượng kim loại còn dư.<br>c) Tính khối lượng muối tạo thành.',
       parts: [Vpart('a) V(H₂)', nH2 * vm, cond), numPart('b) m(' + mid + ' dư)', 'gam', left, 2), numPart('c) m(muối)', 'gam', mS, 2)],
       solution: p(nsub(mid) + ' = ' + f(m, 2) + ' : ' + M(mid) + ' = ' + f(nm, 4) + ' mol; n<sub>' + AC(aid).formulaHtml + '</sub> = ' + f(c, 2) + ' × ' + f(V / 1000, 3) + ' = ' + f(nA, 4) + ' mol.') +
-        p('Kim loại dư nên <b>axit phản ứng hết</b> → tính theo axit.') +
+        p('Kim loại dư nên <b>acid phản ứng hết</b> → tính theo acid.') +
         p('Số mol H<sup>+</sup> = ' + AC(aid).h + ' × ' + f(nA, 4) + ' = ' + f(nA * AC(aid).h, 4) + ' mol; kim loại hóa trị ' + Z(mid) + ' nên ' + nsub(mid + ' pư') + ' = ' + f(nA * AC(aid).h, 4) + ' : ' + Z(mid) + ' = ' + f(nr, 4) + ' mol.') +
         eqRows(mid, aid, nr) +
         p('a) V<sub>H<sub>2</sub></sub> = ' + f(nH2, 4) + ' × ' + vmText(cond) + ' = <b>' + f(nH2 * vm, 3) + ' lít</b>.') +
@@ -1361,7 +1452,7 @@ input.num { width: 130px; }
   };
 
   /* ============================================================ *
-   * Dạng 7: axit dư (kim loại hết)                                 *
+   * Dạng 7: acid dư (kim loại hết)                                 *
    * ============================================================ */
   G[7] = function (opt) {
     opt = opt || {};
@@ -1380,14 +1471,14 @@ input.num { width: 130px; }
     var mdds = m + mdd - 2 * nH2, cs = nS * sl.M / mdds * 100, ca = nLeft * AC(aid).M / mdds * 100;
     return {
       statement: 'Cho <b>' + f(m, 2) + ' gam ' + mid + '</b> vào <b>' + mdd + ' gam</b> dung dịch ' + acidName(aid) + ' <b>' + f(cp, 2) + '%</b>. Phản ứng xảy ra hoàn toàn (kim loại tan hết).' +
-        '<br>a) Tính thể tích khí H<sub>2</sub> ' + D.GAS_LABEL[cond] + '.<br>b) Tính C% của muối và C% của axit dư trong dung dịch sau phản ứng.',
-      parts: [Vpart('a) V(H₂)', nH2 * vm, cond), numPart('b) C% của ' + sl.name, '%', cs, 2), numPart('b) C% của axit dư', '%', ca, 2)],
-      solution: p(nsub(mid) + ' = ' + f(m, 2) + ' : ' + M(mid) + ' = ' + f(n, 4) + ' mol; n<sub>axit</sub> = (' + mdd + ' × ' + f(cp, 2) + '%) : ' + AC(aid).M + ' = ' + f(nAc, 4) + ' mol.') +
+        '<br>a) Tính thể tích khí H<sub>2</sub> ' + D.GAS_LABEL[cond] + '.<br>b) Tính C% của muối và C% của acid dư trong dung dịch sau phản ứng.',
+      parts: [Vpart('a) V(H₂)', nH2 * vm, cond), numPart('b) C% của ' + sl.name, '%', cs, 2), numPart('b) C% của acid dư', '%', ca, 2)],
+      solution: p(nsub(mid) + ' = ' + f(m, 2) + ' : ' + M(mid) + ' = ' + f(n, 4) + ' mol; n<sub>acid</sub> = (' + mdd + ' × ' + f(cp, 2) + '%) : ' + AC(aid).M + ' = ' + f(nAc, 4) + ' mol.') +
         eqRows(mid, aid, n) +
-        p('Axit cần để hòa tan hết kim loại: ' + f(nUsed, 4) + ' mol &lt; ' + f(nAc, 4) + ' mol ⇒ <b>axit dư</b> ' + f(nLeft, 4) + ' mol → tính theo kim loại.') +
+        p('Acid cần để hòa tan hết kim loại: ' + f(nUsed, 4) + ' mol &lt; ' + f(nAc, 4) + ' mol ⇒ <b>acid dư</b> ' + f(nLeft, 4) + ' mol → tính theo kim loại.') +
         p('a) V<sub>H<sub>2</sub></sub> = ' + f(nH2, 4) + ' × ' + vmText(cond) + ' = <b>' + f(nH2 * vm, 3) + ' lít</b>.') +
         p('b) m<sub>dd sau</sub> = ' + f(m, 2) + ' + ' + mdd + ' − ' + f(2 * nH2, 3) + ' = ' + f(mdds, 3) + ' gam.') +
-        p('C%<sub>' + sl.formulaHtml + '</sub> = ' + f(nS * sl.M, 3) + ' : ' + f(mdds, 3) + ' × 100% ≈ <b>' + f(cs, 2) + '%</b>; C%<sub>axit dư</sub> = (' + f(nLeft, 4) + ' × ' + AC(aid).M + ') : ' + f(mdds, 3) + ' × 100% ≈ <b>' + f(ca, 2) + '%</b>.')
+        p('C%<sub>' + sl.formulaHtml + '</sub> = ' + f(nS * sl.M, 3) + ' : ' + f(mdds, 3) + ' × 100% ≈ <b>' + f(cs, 2) + '%</b>; C%<sub>acid dư</sub> = (' + f(nLeft, 4) + ' × ' + AC(aid).M + ') : ' + f(mdds, 3) + ' × 100% ≈ <b>' + f(ca, 2) + '%</b>.')
     };
   };
 
@@ -1426,7 +1517,7 @@ input.num { width: 130px; }
       statement: 'Cho <b>' + f(mh2, 2) + ' gam</b> hỗn hợp Cu và ' + mid + ' vào dung dịch ' + acidName(aid) + ' dư. Sau khi phản ứng kết thúc còn lại <b>' + f(cu, 2) + ' gam</b> chất rắn không tan.' +
         '<br>a) Tính thể tích khí H<sub>2</sub> ' + D.GAS_LABEL[cond] + '.<br>b) Tính phần trăm khối lượng của ' + mid + ' trong hỗn hợp.',
       parts: [Vpart('a) V(H₂)', nH2b * vm, cond), numPart('b) %m(' + mid + ')', '%', mM / mh2 * 100, 2)],
-      solution: p('Cu đứng sau H nên <b>không phản ứng</b> với axit loãng ⇒ chất rắn không tan là Cu: m<sub>Cu</sub> = ' + f(cu, 2) + ' gam.') +
+      solution: p('Cu đứng sau H nên <b>không phản ứng</b> với acid loãng ⇒ chất rắn không tan là Cu: m<sub>Cu</sub> = ' + f(cu, 2) + ' gam.') +
         p('m<sub>' + mid + '</sub> = ' + f(mh2, 2) + ' − ' + f(cu, 2) + ' = ' + f(mM, 2) + ' gam → ' + nsub(mid) + ' = ' + f(mM, 2) + ' : ' + M(mid) + ' = ' + f(n, 4) + ' mol.') + eqRows(mid, aid, n) +
         p('a) V<sub>H<sub>2</sub></sub> = ' + f(nH2b, 4) + ' × ' + vmText(cond) + ' = <b>' + f(nH2b * vm, 3) + ' lít</b>.') +
         p('b) %m<sub>' + mid + '</sub> = ' + f(mM, 2) + ' : ' + f(mh2, 2) + ' × 100% ≈ <b>' + f(mM / mh2 * 100, 2) + '%</b>.')
@@ -1520,7 +1611,7 @@ input.num { width: 130px; }
       var aid = U.pick(D.acidOrder), mid = pickMetal(['Mg', 'Al', 'Zn', 'Fe'], aid), n = U.pick([0.1, 0.15, 0.2, 0.25]);
       var m = U.round(n * M(mid), 2), mH2 = Z(mid) * n, delta = U.round(m - mH2, 3), nH2 = nH2Of(n, mid);
       return {
-        statement: 'Cho một lượng ' + mid + ' vào dung dịch ' + acidName(aid) + ' dư. Sau khi phản ứng xong, khối lượng dung dịch <b>tăng ' + f(delta, 2) + ' gam</b> so với khối lượng dung dịch axit ban đầu.' +
+        statement: 'Cho một lượng ' + mid + ' vào dung dịch ' + acidName(aid) + ' dư. Sau khi phản ứng xong, khối lượng dung dịch <b>tăng ' + f(delta, 2) + ' gam</b> so với khối lượng dung dịch acid ban đầu.' +
           '<br>a) Tính khối lượng ' + mid + ' đã phản ứng.<br>b) Tính thể tích khí H<sub>2</sub> ' + D.GAS_LABEL[cond] + '.',
         parts: [numPart('a) m(' + mid + ')', 'gam', m, 2), Vpart('b) V(H₂)', nH2 * vm, cond)],
         solution: p('Gọi ' + nsub(mid) + ' = x mol. ' + eqRows(mid, aid, 1).replace(/<p class="eq mol">.*?<\/p>/, '')) +
@@ -1535,7 +1626,7 @@ input.num { width: 130px; }
     return {
       statement: 'Hòa tan hoàn toàn một lượng kim loại (đứng trước H) bằng dung dịch ' + acidName(aid2) + ' dư. Cô cạn dung dịch sau phản ứng thu được muối khan có khối lượng <b>lớn hơn khối lượng kim loại ban đầu ' + f(dl, 2) + ' gam</b>. Tính thể tích khí H<sub>2</sub> sinh ra ' + D.GAS_LABEL[cond] + '.',
       parts: [Vpart('V(H₂)', nH2b * vm, cond)],
-      solution: p('Khối lượng muối − khối lượng kim loại = khối lượng gốc axit kết hợp với kim loại.') +
+      solution: p('Khối lượng muối − khối lượng kim loại = khối lượng gốc acid kết hợp với kim loại.') +
         p(aid2 === 'HCl' ? 'Với HCl: n<sub>Cl<sup>−</sup></sub> = 2n<sub>H<sub>2</sub></sub> ⇒ độ tăng = 35,5 × 2 × n<sub>H<sub>2</sub></sub> = 71n<sub>H<sub>2</sub></sub>.' : 'Với H<sub>2</sub>SO<sub>4</sub>: n<sub>SO<sub>4</sub><sup>2−</sup></sub> = n<sub>H<sub>2</sub></sub> ⇒ độ tăng = 96 × n<sub>H<sub>2</sub></sub>.') +
         p(an + 'n<sub>H<sub>2</sub></sub> = ' + f(dl, 2) + ' ⇒ n<sub>H<sub>2</sub></sub> = ' + f(nH2b, 4) + ' mol.') +
         p('V = ' + f(nH2b, 4) + ' × ' + vmText(cond) + ' = <b>' + f(nH2b * vm, 3) + ' lít</b>.')
@@ -1543,7 +1634,7 @@ input.num { width: 130px; }
   };
 
   /* ============================================================ *
-   * Dạng 12: kết hợp nhiều phản ứng (kim loại + oxit)              *
+   * Dạng 12: kết hợp nhiều phản ứng (kim loại + oxide)              *
    * ============================================================ */
   G[12] = function (opt) {
     opt = opt || {};
@@ -1552,22 +1643,22 @@ input.num { width: 130px; }
     var a = U.pick([0.1, 0.2, 0.15]), b = U.pick([0.05, 0.1]);
     var mM = M(mid) * a, mO = ox.M * b, mh = U.round(mM + mO, 2);
     var nH2 = nH2Of(a, mid), hPlus = Z(mid) * a + ox.hPlus * b, nAcidTot = hPlus / AC(aid).h;
-    var Vacid = nAcidTot * 1000;   // mL dd axit 1M
+    var Vacid = nAcidTot * 1000;   // mL dd acid 1M
     var pct = mO / mh * 100;
     var rxO = ox.hPlus === 6 ? 'Al<sub>2</sub>O<sub>3</sub> + ' + (aid === 'HCl' ? '6HCl → 2AlCl<sub>3</sub>' : '3H<sub>2</sub>SO<sub>4</sub> → Al<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub>') + ' + 3H<sub>2</sub>O' :
       mid + 'O + ' + (aid === 'HCl' ? '2HCl → ' + mid + 'Cl<sub>2</sub>' : 'H<sub>2</sub>SO<sub>4</sub> → ' + mid + 'SO<sub>4</sub>') + ' + H<sub>2</sub>O';
     var accName = aid === 'HCl' ? 'HCl 1M' : 'H<sub>2</sub>SO<sub>4</sub> 1M';
-    var what = mid === 'Al' ? 'Một mẫu nhôm bị oxi hóa trên bề mặt gồm Al và Al<sub>2</sub>O<sub>3</sub>' : 'Một mẫu gồm ' + mid + ' và ' + mid + 'O';
+    var what = mid === 'Al' ? 'Một mẫu aluminium bị oxi hóa trên bề mặt gồm Al và Al<sub>2</sub>O<sub>3</sub>' : 'Một mẫu gồm ' + mid + ' và ' + mid + 'O';
     return {
       statement: what + ' có khối lượng <b>' + f(mh, 2) + ' gam</b>. Hòa tan hoàn toàn mẫu vào lượng vừa đủ dung dịch ' + accName + ', thu được <b>' + f(cond === 'dkc' ? U.round(nH2 * vm, 3) : U.round(nH2 * vm, 2), cond === 'dkc' ? 3 : 2) + ' lít</b> khí H<sub>2</sub> ' + D.GAS_LABEL[cond] + '.' +
-        '<br>a) Tính phần trăm khối lượng oxit trong mẫu.<br>b) Tính thể tích dung dịch axit đã dùng (mL).',
-      parts: [numPart('a) %m oxit', '%', pct, 2), numPart('b) V(dd axit 1M)', 'mL', Vacid, 0)],
-      solution: p('Khí H<sub>2</sub> chỉ do kim loại tạo ra (oxit bazơ tác dụng với axit không sinh khí): n<sub>H<sub>2</sub></sub> ≈ ' + f(nH2, 3) + ' mol.') +
+        '<br>a) Tính phần trăm khối lượng oxide trong mẫu.<br>b) Tính thể tích dung dịch acid đã dùng (mL).',
+      parts: [numPart('a) %m oxide', '%', pct, 2), numPart('b) V(dd acid 1M)', 'mL', Vacid, 0)],
+      solution: p('Khí H<sub>2</sub> chỉ do kim loại tạo ra (oxide base tác dụng với acid không sinh khí): n<sub>H<sub>2</sub></sub> ≈ ' + f(nH2, 3) + ' mol.') +
         p(R.getReaction(mid, aid).eqHtml) + p(rxO) +
         p(nsub(mid) + ' = ' + f(nH2, 3) + ' × ' + f(2 / Z(mid), 3) + ' = ' + f(a, 3) + ' mol ⇒ m<sub>' + mid + '</sub> = ' + f(mM, 2) + ' g.') +
-        p('m<sub>oxit</sub> = ' + f(mh, 2) + ' − ' + f(mM, 2) + ' = ' + f(mO, 2) + ' g ⇒ n<sub>oxit</sub> = ' + f(mO, 2) + ' : ' + ox.M + ' = ' + f(b, 3) + ' mol.') +
-        p('a) %m<sub>oxit</sub> = ' + f(mO, 2) + ' : ' + f(mh, 2) + ' × 100% ≈ <b>' + f(pct, 2) + '%</b>.') +
-        p('b) n<sub>H<sup>+</sup></sub> = ' + Z(mid) + ' × ' + f(a, 3) + ' (kim loại) + ' + ox.hPlus + ' × ' + f(b, 3) + ' (oxit) = ' + f(hPlus, 3) + ' mol ⇒ n<sub>axit</sub> = ' + f(nAcidTot, 4) + ' mol ⇒ V = <b>' + f(Vacid, 0) + ' mL</b>.'),
+        p('m<sub>oxide</sub> = ' + f(mh, 2) + ' − ' + f(mM, 2) + ' = ' + f(mO, 2) + ' g ⇒ n<sub>oxide</sub> = ' + f(mO, 2) + ' : ' + ox.M + ' = ' + f(b, 3) + ' mol.') +
+        p('a) %m<sub>oxide</sub> = ' + f(mO, 2) + ' : ' + f(mh, 2) + ' × 100% ≈ <b>' + f(pct, 2) + '%</b>.') +
+        p('b) n<sub>H<sup>+</sup></sub> = ' + Z(mid) + ' × ' + f(a, 3) + ' (kim loại) + ' + ox.hPlus + ' × ' + f(b, 3) + ' (oxide) = ' + f(hPlus, 3) + ' mol ⇒ n<sub>acid</sub> = ' + f(nAcidTot, 4) + ' mol ⇒ V = <b>' + f(Vacid, 0) + ' mL</b>.'),
       _check: { mid: mid, aid: aid, a: a, b: b, m: mh }
     };
   };
@@ -1576,41 +1667,41 @@ input.num { width: 130px; }
    * Thông tin dạy học cho từng dạng                                *
    * ============================================================ */
   B.forms = [
-    { id: 1, title: 'Một kim loại tác dụng với dung dịch axit vừa đủ', level: 1,
-      theory: 'Kim loại đứng trước H (Mg, Al, Zn, Fe…) tác dụng với HCl hoặc H<sub>2</sub>SO<sub>4</sub> loãng tạo muối và khí H<sub>2</sub>. “Vừa đủ” nghĩa là kim loại và axit cùng hết nên tính theo chất nào cũng được.',
-      method: ['Tính n kim loại = m : M.', 'Viết và cân bằng PTHH, ghi tỉ lệ mol dưới phương trình.', 'Suy ra n H<sub>2</sub>, n axit, n muối rồi tính đại lượng đề hỏi.', 'Khối lượng dung dịch sau = m kim loại + m dd axit − m H<sub>2</sub>.'],
-      formulas: ['n = m : M', 'V = n × V<sub>m</sub> (V<sub>m</sub> = 24,79 L/mol ở 25&nbsp;°C, 1 bar; 22,4 L/mol ở đktc)', 'C% = m<sub>chất tan</sub> : m<sub>dd</sub> × 100%', 'm<sub>dd sau</sub> = m<sub>KL</sub> + m<sub>dd axit</sub> − m<sub>H<sub>2</sub></sub>'],
+    { id: 1, title: 'Một kim loại tác dụng với dung dịch acid vừa đủ', level: 1,
+      theory: 'Kim loại đứng trước H (Mg, Al, Zn, Fe…) tác dụng với HCl hoặc H<sub>2</sub>SO<sub>4</sub> loãng tạo muối và khí H<sub>2</sub>. “Vừa đủ” nghĩa là kim loại và acid cùng hết nên tính theo chất nào cũng được.',
+      method: ['Tính n kim loại = m : M.', 'Viết và cân bằng PTHH, ghi tỉ lệ mol dưới phương trình.', 'Suy ra n H<sub>2</sub>, n acid, n muối rồi tính đại lượng đề hỏi.', 'Khối lượng dung dịch sau = m kim loại + m dd acid − m H<sub>2</sub>.'],
+      formulas: ['n = m : M', 'V = n × V<sub>m</sub> (V<sub>m</sub> = 24,79 L/mol ở 25&nbsp;°C, 1 bar; 22,4 L/mol ở đktc)', 'C% = m<sub>chất tan</sub> : m<sub>dd</sub> × 100%', 'm<sub>dd sau</sub> = m<sub>KL</sub> + m<sub>dd acid</sub> − m<sub>H<sub>2</sub></sub>'],
       mistakes: ['Không cân bằng PTHH (Al + HCl: 2 : 6 : 2 : 3).', 'Dùng nhầm V<sub>m</sub> = 22,4 khi đề cho 25&nbsp;°C, 1 bar.', 'Quên trừ khối lượng H<sub>2</sub> khi tính khối lượng dung dịch sau phản ứng.', 'Viết sản phẩm của Fe là FeCl<sub>3</sub> (đúng là FeCl<sub>2</sub>).'] },
     { id: 2, title: 'Tính thể tích khí H₂', level: 1,
       theory: 'Mỗi nguyên tử kim loại hóa trị z nhường z electron, mỗi phân tử H<sub>2</sub> nhận 2 electron nên n<sub>H<sub>2</sub></sub> = (z : 2) × n<sub>KL</sub>. Mg, Zn, Fe (muối Fe(II)): n<sub>H<sub>2</sub></sub> = n<sub>KL</sub>; Al: n<sub>H<sub>2</sub></sub> = 1,5n<sub>Al</sub>.',
       method: ['Tính n kim loại hoặc n H<sub>2</sub> từ dữ kiện.', 'Dùng tỉ lệ n<sub>H<sub>2</sub></sub> = z/2 × n<sub>KL</sub>.', 'Đổi V = n × V<sub>m</sub> theo điều kiện đề nêu.'],
       formulas: ['n<sub>H<sub>2</sub></sub> = (z : 2) × n<sub>KL</sub>', 'V<sub>H<sub>2</sub></sub> = n × 24,79 (25&nbsp;°C, 1 bar) hoặc n × 22,4 (đktc)'],
-      mistakes: ['Dùng n<sub>H<sub>2</sub></sub> = n<sub>Al</sub> cho nhôm (đúng là 1,5n<sub>Al</sub>).', 'Không đọc kĩ điều kiện khí (đkc hay đktc).', 'Với bài ngược: nhầm n<sub>KL</sub> = n<sub>H<sub>2</sub></sub> cho Al.'] },
+      mistakes: ['Dùng n<sub>H<sub>2</sub></sub> = n<sub>Al</sub> cho aluminium (đúng là 1,5n<sub>Al</sub>).', 'Không đọc kĩ điều kiện khí (đkc hay đktc).', 'Với bài ngược: nhầm n<sub>KL</sub> = n<sub>H<sub>2</sub></sub> cho Al.'] },
     { id: 3, title: 'Tính khối lượng muối', level: 1,
-      theory: 'Khi kim loại tan hết trong axit loãng dư: m<sub>muối</sub> = m<sub>KL</sub> + m<sub>gốc axit</sub>. Với HCl: n<sub>Cl<sup>−</sup></sub> = 2n<sub>H<sub>2</sub></sub>; với H<sub>2</sub>SO<sub>4</sub>: n<sub>SO<sub>4</sub><sup>2−</sup></sub> = n<sub>H<sub>2</sub></sub>.',
-      method: ['Tính n H<sub>2</sub> (từ V hoặc từ n kim loại).', 'Tính khối lượng gốc axit: 71 × n<sub>H<sub>2</sub></sub> (HCl) hoặc 96 × n<sub>H<sub>2</sub></sub> (H<sub>2</sub>SO<sub>4</sub>).', 'm muối = m kim loại + m gốc axit.'],
+      theory: 'Khi kim loại tan hết trong acid loãng dư: m<sub>muối</sub> = m<sub>KL</sub> + m<sub>gốc acid</sub>. Với HCl: n<sub>Cl<sup>−</sup></sub> = 2n<sub>H<sub>2</sub></sub>; với H<sub>2</sub>SO<sub>4</sub>: n<sub>SO<sub>4</sub><sup>2−</sup></sub> = n<sub>H<sub>2</sub></sub>.',
+      method: ['Tính n H<sub>2</sub> (từ V hoặc từ n kim loại).', 'Tính khối lượng gốc acid: 71 × n<sub>H<sub>2</sub></sub> (HCl) hoặc 96 × n<sub>H<sub>2</sub></sub> (H<sub>2</sub>SO<sub>4</sub>).', 'm muối = m kim loại + m gốc acid.'],
       formulas: ['m<sub>muối</sub> = m<sub>KL</sub> + 71n<sub>H<sub>2</sub></sub> (HCl)', 'm<sub>muối</sub> = m<sub>KL</sub> + 96n<sub>H<sub>2</sub></sub> (H<sub>2</sub>SO<sub>4</sub> loãng)'],
-      mistakes: ['Dùng 35,5 thay cho 71 khi tính từ n<sub>H<sub>2</sub></sub> (n<sub>Cl<sup>−</sup></sub> gấp đôi n<sub>H<sub>2</sub></sub>).', 'Áp dụng công thức khi axit chưa dư hoặc kim loại chưa tan hết.', 'Tính m muối theo muối ngậm nước.'] },
+      mistakes: ['Dùng 35,5 thay cho 71 khi tính từ n<sub>H<sub>2</sub></sub> (n<sub>Cl<sup>−</sup></sub> gấp đôi n<sub>H<sub>2</sub></sub>).', 'Áp dụng công thức khi acid chưa dư hoặc kim loại chưa tan hết.', 'Tính m muối theo muối ngậm nước.'] },
     { id: 4, title: 'Tính nồng độ phần trăm', level: 2,
-      theory: 'Khi đề cho C% của axit, tính khối lượng chất tan axit từ số mol rồi suy ra khối lượng dung dịch axit. C% muối tính theo khối lượng dung dịch SAU phản ứng.',
-      method: ['Tính n kim loại và n axit phản ứng.', 'm dd axit = n × M × 100 : C%.', 'm dd sau = m KL + m dd axit − m H<sub>2</sub>.', 'C% muối = m muối : m dd sau × 100%.'],
-      formulas: ['m<sub>dd axit</sub> = (n<sub>axit</sub> × M) × 100 : C%', 'C%<sub>muối</sub> = (n<sub>muối</sub> × M) : m<sub>dd sau</sub> × 100%'],
-      mistakes: ['Lấy m dd sau = m dd axit (quên cộng kim loại, quên trừ H<sub>2</sub>).', 'Nhầm khối lượng dung dịch với khối lượng chất tan.', 'Làm tròn quá sớm làm sai số lớn.'] },
+      theory: 'Khi đề cho C% của acid, tính khối lượng chất tan acid từ số mol rồi suy ra khối lượng dung dịch acid. C% muối tính theo khối lượng dung dịch SAU phản ứng.',
+      method: ['Tính n kim loại và n acid phản ứng.', 'm dd acid = n × M × 100 : C%.', 'm dd sau = m KL + m dd acid − m H<sub>2</sub>.', 'C% muối = m muối : m dd sau × 100%.'],
+      formulas: ['m<sub>dd acid</sub> = (n<sub>acid</sub> × M) × 100 : C%', 'C%<sub>muối</sub> = (n<sub>muối</sub> × M) : m<sub>dd sau</sub> × 100%'],
+      mistakes: ['Lấy m dd sau = m dd acid (quên cộng kim loại, quên trừ H<sub>2</sub>).', 'Nhầm khối lượng dung dịch với khối lượng chất tan.', 'Làm tròn quá sớm làm sai số lớn.'] },
     { id: 5, title: 'Tính nồng độ mol', level: 2,
       theory: 'Nồng độ mol C<sub>M</sub> = n : V (V tính bằng lít). Nếu coi thể tích dung dịch không đổi sau phản ứng thì C<sub>M</sub> của muối = n muối : V dung dịch ban đầu.',
-      method: ['Đổi mL → L.', 'Tính n axit hoặc n kim loại từ PTHH.', 'Áp dụng C<sub>M</sub> = n : V.'],
-      formulas: ['C<sub>M</sub> = n : V (mol/L)', 'n<sub>axit</sub> = C<sub>M</sub> × V', 'Với H<sub>2</sub>SO<sub>4</sub>: n<sub>H<sup>+</sup></sub> = 2n<sub>H<sub>2</sub>SO<sub>4</sub></sub>'],
-      mistakes: ['Quên đổi mL → L.', 'Với Al<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub>: n muối = 0,5n<sub>Al</sub>, không phải n<sub>Al</sub>.', 'Nhầm C<sub>M</sub> của H<sup>+</sup> với C<sub>M</sub> của axit.'] },
-    { id: 6, title: 'Kim loại dư (axit hết)', level: 2,
-      theory: 'Khi còn kim loại dư thì axit phản ứng hết, mọi tính toán theo số mol axit. Chỉ dùng với kim loại không tác dụng với nước (Mg, Al, Zn, Fe); kim loại mạnh như Ca dư còn tác dụng với nước nên không áp dụng cách tính này.',
-      method: ['Tính n axit và n kim loại ban đầu.', 'So sánh để xác định chất hết (so n<sub>KL</sub> với n<sub>axit</sub> × h : z).', 'Tính theo chất hết: n<sub>H<sub>2</sub></sub>, n muối.', 'm KL dư = m ban đầu − m KL phản ứng.'],
-      formulas: ['n<sub>KL pư</sub> = n<sub>axit</sub> × h : z (h = 1 với HCl, 2 với H<sub>2</sub>SO<sub>4</sub>)', 'n<sub>H<sub>2</sub></sub> = 0,5 × n<sub>H<sup>+</sup></sub> (khi axit hết)'],
+      method: ['Đổi mL → L.', 'Tính n acid hoặc n kim loại từ PTHH.', 'Áp dụng C<sub>M</sub> = n : V.'],
+      formulas: ['C<sub>M</sub> = n : V (mol/L)', 'n<sub>acid</sub> = C<sub>M</sub> × V', 'Với H<sub>2</sub>SO<sub>4</sub>: n<sub>H<sup>+</sup></sub> = 2n<sub>H<sub>2</sub>SO<sub>4</sub></sub>'],
+      mistakes: ['Quên đổi mL → L.', 'Với Al<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub>: n muối = 0,5n<sub>Al</sub>, không phải n<sub>Al</sub>.', 'Nhầm C<sub>M</sub> của H<sup>+</sup> với C<sub>M</sub> của acid.'] },
+    { id: 6, title: 'Kim loại dư (acid hết)', level: 2,
+      theory: 'Khi còn kim loại dư thì acid phản ứng hết, mọi tính toán theo số mol acid. Chỉ dùng với kim loại không tác dụng với nước (Mg, Al, Zn, Fe); kim loại mạnh như Ca dư còn tác dụng với nước nên không áp dụng cách tính này.',
+      method: ['Tính n acid và n kim loại ban đầu.', 'So sánh để xác định chất hết (so n<sub>KL</sub> với n<sub>acid</sub> × h : z).', 'Tính theo chất hết: n<sub>H<sub>2</sub></sub>, n muối.', 'm KL dư = m ban đầu − m KL phản ứng.'],
+      formulas: ['n<sub>KL pư</sub> = n<sub>acid</sub> × h : z (h = 1 với HCl, 2 với H<sub>2</sub>SO<sub>4</sub>)', 'n<sub>H<sub>2</sub></sub> = 0,5 × n<sub>H<sup>+</sup></sub> (khi acid hết)'],
       mistakes: ['Tính theo kim loại dù kim loại dư.', 'Quên rằng H<sub>2</sub>SO<sub>4</sub> có 2 H nên n<sub>H<sub>2</sub></sub> = n<sub>H<sub>2</sub>SO<sub>4</sub></sub>.', 'Quên trừ khối lượng kim loại đã phản ứng.'] },
-    { id: 7, title: 'Axit dư (kim loại hết)', level: 2,
-      theory: 'Khi kim loại tan hết thì tính theo kim loại. Axit dư = n axit ban đầu − n axit phản ứng. Dung dịch sau phản ứng chứa muối và axit dư.',
-      method: ['Tính n kim loại, n axit ban đầu (từ C% hoặc C<sub>M</sub>).', 'So sánh để biết axit dư.', 'Tính n H<sub>2</sub>, n muối theo kim loại.', 'm dd sau = m KL + m dd axit − m H<sub>2</sub>; tính C% muối và C% axit dư.'],
-      formulas: ['n<sub>axit dư</sub> = n<sub>axit bđ</sub> − n<sub>axit pư</sub>', 'C%<sub>axit dư</sub> = (n<sub>dư</sub> × M) : m<sub>dd sau</sub> × 100%'],
-      mistakes: ['Tính theo axit dù axit dư.', 'Quên axit dư còn nằm trong dung dịch sau phản ứng.', 'Dùng m dd axit ban đầu làm m dd sau.'] },
+    { id: 7, title: 'Acid dư (kim loại hết)', level: 2,
+      theory: 'Khi kim loại tan hết thì tính theo kim loại. Acid dư = n acid ban đầu − n acid phản ứng. Dung dịch sau phản ứng chứa muối và acid dư.',
+      method: ['Tính n kim loại, n acid ban đầu (từ C% hoặc C<sub>M</sub>).', 'So sánh để biết acid dư.', 'Tính n H<sub>2</sub>, n muối theo kim loại.', 'm dd sau = m KL + m dd acid − m H<sub>2</sub>; tính C% muối và C% acid dư.'],
+      formulas: ['n<sub>acid dư</sub> = n<sub>acid bđ</sub> − n<sub>acid pư</sub>', 'C%<sub>acid dư</sub> = (n<sub>dư</sub> × M) : m<sub>dd sau</sub> × 100%'],
+      mistakes: ['Tính theo acid dù acid dư.', 'Quên acid dư còn nằm trong dung dịch sau phản ứng.', 'Dùng m dd acid ban đầu làm m dd sau.'] },
     { id: 8, title: 'Hỗn hợp hai kim loại', level: 3,
       theory: 'Đặt ẩn x, y là số mol hai kim loại, lập hệ phương trình theo khối lượng hỗn hợp và theo số mol H<sub>2</sub>. Kim loại không phản ứng (Cu) nằm trong phần chất rắn không tan, giúp tìm ngay khối lượng của nó.',
       method: ['Xác định kim loại nào phản ứng (Cu thì không).', 'Đặt ẩn, viết các PTHH.', 'Lập 2 phương trình: khối lượng và n H<sub>2</sub>.', 'Giải hệ, tính đại lượng đề hỏi.'],
@@ -1620,22 +1711,22 @@ input.num { width: 130px; }
       theory: 'Với 3 kim loại cần 3 dữ kiện độc lập (khối lượng hỗn hợp, n H<sub>2</sub>, một điều kiện tỉ lệ mol…). Có thể dùng bảo toàn electron: tổng (z × n<sub>KL</sub>) = 2n<sub>H<sub>2</sub></sub>.',
       method: ['Loại các kim loại không phản ứng (Cu).', 'Đặt 3 ẩn, lập hệ 3 phương trình.', 'Giải hệ (thế hoặc khử dần).', 'Tính khối lượng từng kim loại.'],
       formulas: ['Σ M<sub>i</sub>n<sub>i</sub> = m<sub>hh</sub>', 'Σ z<sub>i</sub>n<sub>i</sub> = 2n<sub>H<sub>2</sub></sub> (bảo toàn electron)'],
-      mistakes: ['Thiếu phương trình do bỏ sót điều kiện tỉ lệ mol.', 'Nhầm hóa trị của Fe (trong axit loãng là II).', 'Đổi sai V ↔ n.'] },
+      mistakes: ['Thiếu phương trình do bỏ sót điều kiện tỉ lệ mol.', 'Nhầm hóa trị của Fe (trong acid loãng là II).', 'Đổi sai V ↔ n.'] },
     { id: 10, title: 'Xác định kim loại dựa vào lượng khí', level: 3,
       theory: 'Từ n H<sub>2</sub> suy ra n kim loại theo hóa trị x: n<sub>M</sub> = 2n<sub>H<sub>2</sub></sub> : x, rồi M = m : n<sub>M</sub>. Lập bảng hóa trị x = 1, 2, 3 để chọn kim loại phù hợp.',
       method: ['Tính n H<sub>2</sub>.', 'Gọi hóa trị x, tính n<sub>M</sub> theo x.', 'M = m : n<sub>M</sub> = (m : 2n<sub>H<sub>2</sub></sub>) × x.', 'Lập bảng x = 1, 2, 3 rồi đối chiếu bảng tuần hoàn.'],
       formulas: ['n<sub>M</sub> = 2n<sub>H<sub>2</sub></sub> : x', 'M = (m : 2n<sub>H<sub>2</sub></sub>) × x'],
-      mistakes: ['Quên biện luận hóa trị.', 'Chọn Fe nhưng dùng hóa trị III (với axit loãng Fe là II).', 'Tính n<sub>M</sub> = n<sub>H<sub>2</sub></sub> cho mọi kim loại.'] },
+      mistakes: ['Quên biện luận hóa trị.', 'Chọn Fe nhưng dùng hóa trị III (với acid loãng Fe là II).', 'Tính n<sub>M</sub> = n<sub>H<sub>2</sub></sub> cho mọi kim loại.'] },
     { id: 11, title: 'Bài toán tăng – giảm khối lượng', level: 3,
-      theory: 'Kim loại tan vào dung dịch làm khối lượng dung dịch tăng, H<sub>2</sub> thoát ra làm giảm: Δm<sub>dd</sub> = m<sub>KL tan</sub> − m<sub>H<sub>2</sub></sub>. Khối lượng muối so với kim loại tăng đúng bằng khối lượng gốc axit.',
+      theory: 'Kim loại tan vào dung dịch làm khối lượng dung dịch tăng, H<sub>2</sub> thoát ra làm giảm: Δm<sub>dd</sub> = m<sub>KL tan</sub> − m<sub>H<sub>2</sub></sub>. Khối lượng muối so với kim loại tăng đúng bằng khối lượng gốc acid.',
       method: ['Gọi số mol kim loại phản ứng là x.', 'Viết biểu thức khối lượng tăng/giảm theo x.', 'Giải x rồi tính đại lượng đề hỏi.'],
       formulas: ['Δm<sub>dd</sub> = m<sub>KL</sub> − m<sub>H<sub>2</sub></sub> = n(M − z)', 'm<sub>muối</sub> − m<sub>KL</sub> = 71n<sub>H<sub>2</sub></sub> (HCl) hoặc 96n<sub>H<sub>2</sub></sub> (H<sub>2</sub>SO<sub>4</sub>)'],
       mistakes: ['Quên trừ khối lượng H<sub>2</sub> thoát ra.', 'Nhầm “dung dịch tăng” với “khối lượng chất rắn tăng”.', 'Dùng m<sub>H<sub>2</sub></sub> = n<sub>KL</sub> × 2 cho mọi kim loại (m<sub>H<sub>2</sub></sub> = z × n<sub>KL</sub>).'] },
     { id: 12, title: 'Bài toán kết hợp nhiều phản ứng', level: 3,
-      theory: 'Mẫu kim loại bị oxi hóa (kim loại + oxit bazơ): chỉ kim loại tạo H<sub>2</sub>; oxit tác dụng với axit tạo muối và nước. Tổng lượng axit = lượng cho kim loại + lượng cho oxit.',
-      method: ['Dùng n H<sub>2</sub> để tính n kim loại.', 'Khối lượng oxit = m hỗn hợp − m kim loại.', 'Viết PTHH của oxit, tính n axit cho oxit.', 'Cộng các lượng axit rồi đổi sang thể tích dung dịch.'],
-      formulas: ['n<sub>H<sup>+</sup> cần</sub> = z × n<sub>KL</sub> + (hóa trị × số nguyên tử KL) × n<sub>oxit</sub>', 'ZnO, MgO: 2H<sup>+</sup>; Al<sub>2</sub>O<sub>3</sub>: 6H<sup>+</sup> cho mỗi mol oxit'],
-      mistakes: ['Cho rằng oxit cũng sinh H<sub>2</sub>.', 'Quên hệ số 6 của Al<sub>2</sub>O<sub>3</sub> + 6HCl.', 'Nhầm số mol oxit với số mol kim loại tạo oxit (Al<sub>2</sub>O<sub>3</sub> chứa 2 Al).'] }
+      theory: 'Mẫu kim loại bị oxi hóa (kim loại + oxide base): chỉ kim loại tạo H<sub>2</sub>; oxide tác dụng với acid tạo muối và nước. Tổng lượng acid = lượng cho kim loại + lượng cho oxide.',
+      method: ['Dùng n H<sub>2</sub> để tính n kim loại.', 'Khối lượng oxide = m hỗn hợp − m kim loại.', 'Viết PTHH của oxide, tính n acid cho oxide.', 'Cộng các lượng acid rồi đổi sang thể tích dung dịch.'],
+      formulas: ['n<sub>H<sup>+</sup> cần</sub> = z × n<sub>KL</sub> + (hóa trị × số nguyên tử KL) × n<sub>oxide</sub>', 'ZnO, MgO: 2H<sup>+</sup>; Al<sub>2</sub>O<sub>3</sub>: 6H<sup>+</sup> cho mỗi mol oxide'],
+      mistakes: ['Cho rằng oxide cũng sinh H<sub>2</sub>.', 'Quên hệ số 6 của Al<sub>2</sub>O<sub>3</sub> + 6HCl.', 'Nhầm số mol oxide với số mol kim loại tạo oxide (Al<sub>2</sub>O<sub>3</sub> chứa 2 Al).'] }
   ];
 
   /* sinh một bài của dạng i; opt dùng cho ví dụ mẫu cố định */
@@ -1743,7 +1834,7 @@ input.num { width: 130px; }
     var kind = U.pick(['notReact', 'product', 'h2ratio', 'gas', 'saltAl', 'feValence']);
     if (kind === 'notReact') {
       var pool = U.shuffle(reactive()).slice(0, 3).concat(['Cu']);
-      var ob = options('Cu (Đồng)', pool.filter(function (x) { return x !== 'Cu'; }).map(function (x) { return x + ' (' + D.metals[x].name + ')'; }));
+      var ob = options('Cu (Copper)', pool.filter(function (x) { return x !== 'Cu'; }).map(function (x) { return x + ' (' + D.metals[x].name + ')'; }));
       return mk('mcq', { prompt: 'Kim loại nào sau đây <b>không</b> tác dụng với dung dịch HCl và H<sub>2</sub>SO<sub>4</sub> loãng ở điều kiện thường?', options: ob.options, answer: ob.answer,
         explain: D.why.Cu });
     }
@@ -1764,7 +1855,7 @@ input.num { width: 130px; }
         explain: R.getReaction('Al', 'HCl').eqHtml + ' ⇒ n<sub>H<sub>2</sub></sub> = 3/2 × n<sub>Al</sub> = 1,5 mol.' });
     }
     if (kind === 'gas') {
-      var ob4 = options('H<sub>2</sub> – không màu, không mùi, cháy được', ['Cl<sub>2</sub> – màu vàng lục, mùi hắc', 'O<sub>2</sub> – duy trì sự cháy', 'CO<sub>2</sub> – làm đục nước vôi trong']);
+      var ob4 = options('H<sub>2</sub> – không màu, không mùi, cháy được', ['Cl<sub>2</sub> – màu vàng lục, mùi hắc', 'O<sub>2</sub> – duy trì sự cháy', 'CO<sub>2</sub> – làm đục dung dịch calcium hydroxide (nước vôi trong)']);
       return mk('mcq', { prompt: 'Khí thoát ra khi cho kim loại như Zn, Mg, Fe tác dụng với dung dịch HCl loãng là', options: ob4.options, answer: ob4.answer,
         explain: 'Kim loại nhường electron cho H<sup>+</sup> tạo H<sub>2</sub>.' });
     }
@@ -1775,7 +1866,7 @@ input.num { width: 130px; }
     }
     var ob6 = options('Lục nhạt (ion Fe<sup>2+</sup>)', ['Vàng nâu (ion Fe<sup>3+</sup>)', 'Xanh lam (ion Cu<sup>2+</sup>)', 'Không màu']);
     return mk('mcq', { prompt: 'Cho Fe vào dung dịch HCl loãng, sau một thời gian dung dịch có màu', options: ob6.options, answer: ob6.answer,
-      explain: R.getReaction('Fe', 'HCl').eqHtml + '. Muối sắt(II) làm dung dịch có màu lục nhạt.' });
+      explain: R.getReaction('Fe', 'HCl').eqHtml + '. Muối iron(II) làm dung dịch có màu lục nhạt.' });
   }
 
   /* ================================================================ *
@@ -1787,14 +1878,14 @@ input.num { width: 130px; }
       var more = D.metalOrder.filter(function (x) { return yes.indexOf(x) < 0 && x !== 'Cu'; });
       var ob = multiOptions(yes.map(function (x) { return x + ' (' + D.metals[x].name + ')'; }), no.map(function (x) { return x + ' (' + D.metals[x].name + ')'; }));
       /* thêm nhiễu bằng kim loại không có trong danh sách: Ag, Au */
-      ob.options.push({ id: 'e', text: 'Ag (Bạc)' });
+      ob.options.push({ id: 'e', text: 'Ag (Silver)' });
       return mk('multi', { prompt: 'Chọn <b>tất cả</b> các kim loại tác dụng được với dung dịch HCl loãng giải phóng khí H<sub>2</sub>:', options: ob.options, answer: ob.answer,
         explain: 'Kim loại đứng trước H trong dãy hoạt động hóa học (' + yes.join(', ') + ') đẩy được H<sub>2</sub>; Cu và Ag đứng sau H nên không phản ứng.' });
     }
     var m = U.pick(D.metalOrder), bank = D.tfBank[m];
     var trues = bank.filter(function (x) { return x[1]; }), falses = bank.filter(function (x) { return !x[1]; });
     var obj = multiOptions(trues.map(function (x) { return x[0]; }), falses.map(function (x) { return x[0]; }));
-    return mk('multi', { prompt: 'Chọn <b>tất cả</b> các phát biểu đúng khi cho ' + D.metals[m].name + ' (' + m + ') tác dụng với dung dịch axit loãng:', options: obj.options, answer: obj.answer,
+    return mk('multi', { prompt: 'Chọn <b>tất cả</b> các phát biểu đúng khi cho ' + D.metals[m].name + ' (' + m + ') tác dụng với dung dịch acid loãng:', options: obj.options, answer: obj.answer,
       explain: trues.map(function (x) { return x[2]; }).join(' ') });
   }
 
@@ -1804,7 +1895,7 @@ input.num { width: 130px; }
   function genTf(opt) {
     var m = (opt && opt.metal) || U.pick(D.metalOrder);
     var st = D.tfBank[m].map(function (x) { return { text: x[0], answer: x[1], why: x[2] }; });
-    return mk('tf', { prompt: 'Xét thí nghiệm ' + D.metals[m].name + ' (' + m + ') tác dụng với dung dịch axit loãng. Mỗi phát biểu sau đúng hay sai?', statements: U.shuffle(st),
+    return mk('tf', { prompt: 'Xét thí nghiệm ' + D.metals[m].name + ' (' + m + ') tác dụng với dung dịch acid loãng. Mỗi phát biểu sau đúng hay sai?', statements: U.shuffle(st),
       explain: '' });
   }
 
@@ -1897,7 +1988,7 @@ input.num { width: 130px; }
     var right = U.shuffle(bank.right).slice(0, 2), wrong = U.shuffle(bank.wrong).slice(0, 2);
     var ob = multiOptions(right, wrong);
     var ph = { Ca: 'Ca tan rất nhanh, sủi bọt khí mạnh, ống nghiệm nóng lên', Mg: 'Mg tan nhanh, sủi bọt khí, ống nghiệm nóng lên', Al: 'ban đầu chưa có khí, sau một lúc mới sủi bọt khí', Zn: 'Zn tan dần và có bọt khí H<sub>2</sub>', Fe: 'Fe tan chậm, có bọt khí nhỏ, dung dịch dần chuyển màu lục nhạt', Cu: 'Cu không tan, không có bọt khí' }[m];
-    return mk('explain', { prompt: 'Quan sát: ' + ph + ' khi cho vào dung dịch axit loãng. Chọn <b>tất cả</b> các giải thích đúng:', options: ob.options, answer: ob.answer, metal: m,
+    return mk('explain', { prompt: 'Quan sát: ' + ph + ' khi cho vào dung dịch acid loãng. Chọn <b>tất cả</b> các giải thích đúng:', options: ob.options, answer: ob.answer, metal: m,
       explain: D.why[m] });
   }
 
@@ -1930,16 +2021,16 @@ input.num { width: 130px; }
         return { ok: ok2, msg: ok2 ? 'Tốt! Điều kiện giống nhau nên so sánh tốc độ mới công bằng (chỉ thay đổi một yếu tố: loại kim loại).' : 'Cần 3 ống Mg, Zn, Fe cùng khối lượng, cùng thể tích/nồng độ HCl, cùng nhiệt độ và đã chạy ≥ 10 giây.' };
       } },
     { id: 'lab-cu', title: 'Chứng minh Cu không phản ứng', brief: 'Cho Cu vào HCl và vào H₂SO₄ loãng, chạy đến khi kết thúc quan sát.',
-      check: function (c) { var a = c.tubes.some(function (t) { return t.metalId === 'Cu' && t.acidId === 'HCl' && fin(t); }), b = c.tubes.some(function (t) { return t.metalId === 'Cu' && t.acidId === 'H2SO4' && fin(t); }); return { ok: a && b, msg: a && b ? 'Cu đứng sau H nên không phản ứng với axit loãng: không có bọt khí.' : 'Cần chạy xong cả hai ống: Cu + HCl và Cu + H₂SO₄ loãng.' }; } },
-    { id: 'lab-al', title: 'Quan sát lớp oxit trên nhôm', brief: 'Cho Al vào HCl, quan sát: lúc đầu chưa có bọt khí, sau đó bọt khí xuất hiện. Chạy đến khi thấy bọt khí.',
-      check: function (c) { var ok = c.tubes.some(function (t) { return t.metalId === 'Al' && t.nH2 > 0 && (t.status === 'running' || t.status === 'done' || t.status === 'paused'); }); return { ok: ok, msg: ok ? 'Đúng: axit phải hòa tan lớp Al<sub>2</sub>O<sub>3</sub> trước (Al<sub>2</sub>O<sub>3</sub> + 6HCl → 2AlCl<sub>3</sub> + 3H<sub>2</sub>O) rồi mới tác dụng với Al.' : 'Cho Al và một axit vào ống, bấm “Bắt đầu” và chờ đến khi có bọt khí.' }; } },
+      check: function (c) { var a = c.tubes.some(function (t) { return t.metalId === 'Cu' && t.acidId === 'HCl' && fin(t); }), b = c.tubes.some(function (t) { return t.metalId === 'Cu' && t.acidId === 'H2SO4' && fin(t); }); return { ok: a && b, msg: a && b ? 'Cu đứng sau H nên không phản ứng với acid loãng: không có bọt khí.' : 'Cần chạy xong cả hai ống: Cu + HCl và Cu + H₂SO₄ loãng.' }; } },
+    { id: 'lab-al', title: 'Quan sát lớp oxide trên aluminium', brief: 'Cho Al vào HCl, quan sát: lúc đầu chưa có bọt khí, sau đó bọt khí xuất hiện. Chạy đến khi thấy bọt khí.',
+      check: function (c) { var ok = c.tubes.some(function (t) { return t.metalId === 'Al' && t.nH2 > 0 && (t.status === 'running' || t.status === 'done' || t.status === 'paused'); }); return { ok: ok, msg: ok ? 'Đúng: acid phải hòa tan lớp Al<sub>2</sub>O<sub>3</sub> trước (Al<sub>2</sub>O<sub>3</sub> + 6HCl → 2AlCl<sub>3</sub> + 3H<sub>2</sub>O) rồi mới tác dụng với Al.' : 'Cho Al và một acid vào ống, bấm “Bắt đầu” và chờ đến khi có bọt khí.' }; } },
     { id: 'lab-ca', title: 'Ca với H₂SO₄ loãng', brief: 'Cho Ca vào H₂SO₄ loãng (nồng độ ≥ 1M) và quan sát lớp chất rắn trắng bao quanh mẫu.',
       check: function (c) { var ok = c.tubes.some(function (t) { return t.metalId === 'Ca' && t.acidId === 'H2SO4' && t.flags && t.flags.white; }); return { ok: ok, msg: ok ? 'CaSO<sub>4</sub> ít tan bám quanh mẫu Ca làm phản ứng chậm dần. Khả năng phản ứng và tốc độ phản ứng là hai khái niệm khác nhau.' : 'Cho Ca và H₂SO₄ loãng vào ống, bấm “Bắt đầu” và chờ lớp chất rắn trắng xuất hiện.' }; } },
     { id: 'lab-conc', title: 'Ảnh hưởng của nồng độ', brief: 'Dùng hai ống Zn + HCl chỉ khác <b>nồng độ</b> (gấp ít nhất 2 lần), chạy mỗi ống ít nhất 6 giây.',
       check: function (c) {
         var ts = c.tubes.filter(function (t) { return t.metalId === 'Zn' && t.acidId === 'HCl' && ran(t, 6); });
         var ok = ts.some(function (a) { return ts.some(function (b) { return a.massG === b.massG && a.volMl === b.volMl && a.tempC === b.tempC && b.conc >= 2 * a.conc; }); });
-        return { ok: ok, msg: ok ? 'Nồng độ axit lớn hơn → [H<sup>+</sup>] lớn hơn → số va chạm hiệu quả nhiều hơn → thoát khí nhanh hơn.' : 'Cần hai ống Zn + HCl cùng khối lượng, thể tích, nhiệt độ; nồng độ ống này ≥ 2 lần ống kia.' };
+        return { ok: ok, msg: ok ? 'Nồng độ acid lớn hơn → [H<sup>+</sup>] lớn hơn → số va chạm hiệu quả nhiều hơn → thoát khí nhanh hơn.' : 'Cần hai ống Zn + HCl cùng khối lượng, thể tích, nhiệt độ; nồng độ ống này ≥ 2 lần ống kia.' };
       } },
     { id: 'lab-temp', title: 'Ảnh hưởng của nhiệt độ', brief: 'Dùng hai ống Zn + HCl chỉ khác <b>nhiệt độ</b> (chênh ít nhất 20&nbsp;°C), chạy mỗi ống ít nhất 6 giây.',
       check: function (c) {
@@ -1947,10 +2038,10 @@ input.num { width: 130px; }
         var ok = ts.some(function (a) { return ts.some(function (b) { return a.massG === b.massG && a.volMl === b.volMl && a.conc === b.conc && b.tempC - a.tempC >= 20; }); });
         return { ok: ok, msg: ok ? 'Tăng nhiệt độ làm tốc độ phản ứng tăng (quy tắc gần đúng: tăng 10&nbsp;°C thì tốc độ tăng 2–3 lần).' : 'Cần hai ống Zn + HCl khác nhau về nhiệt độ ít nhất 20&nbsp;°C, các điều kiện khác giống nhau.' };
       } },
-    { id: 'lab-excess-metal', title: 'Thiết kế: kim loại dư', brief: 'Chọn khối lượng Zn và lượng HCl sao cho <b>axit hết, kim loại còn dư</b>. Chạy đến khi kết thúc.',
-      check: function (c) { var ok = c.tubes.some(function (t) { return t.metalId === 'Zn' && fin(t) && t.ended === 'acid'; }); return { ok: ok, msg: ok ? 'Đúng: khi kim loại dư thì axit hết, thể tích khí H<sub>2</sub> tính theo axit.' : 'Gợi ý: n(Zn) lớn hơn n(HCl)/2. Ví dụ 2 g Zn (≈0,031 mol) với 10 mL HCl 1M (0,01 mol).' }; } },
-    { id: 'lab-excess-acid', title: 'Thiết kế: axit dư', brief: 'Chọn lượng Mg và axit sao cho <b>Mg tan hết, axit còn dư</b>. Chạy đến khi kết thúc.',
-      check: function (c) { var ok = c.tubes.some(function (t) { return t.metalId === 'Mg' && fin(t) && t.ended === 'metal'; }); return { ok: ok, msg: ok ? 'Đúng: kim loại hết thì H<sub>2</sub> tính theo kim loại, axit còn dư trong dung dịch.' : 'Gợi ý: Mg hết khi n(Mg) &lt; n(HCl)/2. Ví dụ 0,1 g Mg (≈0,0042 mol) với 10 mL HCl 1M (0,01 mol HCl).' }; } },
+    { id: 'lab-excess-metal', title: 'Thiết kế: kim loại dư', brief: 'Chọn khối lượng Zn và lượng HCl sao cho <b>acid hết, kim loại còn dư</b>. Chạy đến khi kết thúc.',
+      check: function (c) { var ok = c.tubes.some(function (t) { return t.metalId === 'Zn' && fin(t) && t.ended === 'acid'; }); return { ok: ok, msg: ok ? 'Đúng: khi kim loại dư thì acid hết, thể tích khí H<sub>2</sub> tính theo acid.' : 'Gợi ý: n(Zn) lớn hơn n(HCl)/2. Ví dụ 2 g Zn (≈0,031 mol) với 10 mL HCl 1M (0,01 mol).' }; } },
+    { id: 'lab-excess-acid', title: 'Thiết kế: acid dư', brief: 'Chọn lượng Mg và acid sao cho <b>Mg tan hết, acid còn dư</b>. Chạy đến khi kết thúc.',
+      check: function (c) { var ok = c.tubes.some(function (t) { return t.metalId === 'Mg' && fin(t) && t.ended === 'metal'; }); return { ok: ok, msg: ok ? 'Đúng: kim loại hết thì H<sub>2</sub> tính theo kim loại, acid còn dư trong dung dịch.' : 'Gợi ý: Mg hết khi n(Mg) &lt; n(HCl)/2. Ví dụ 0,1 g Mg (≈0,0042 mol) với 10 mL HCl 1M (0,01 mol HCl).' }; } },
     { id: 'lab-volume', title: 'Thiết kế: thu 200–250 mL khí H₂', brief: 'Dùng Mg hoặc Zn với HCl dư, chọn khối lượng kim loại để thu được từ <b>200 đến 250 mL</b> khí H<sub>2</sub> (25&nbsp;°C, 1 bar). Chạy đến khi kết thúc.',
       check: function (c) {
         var ok = c.tubes.some(function (t) { return (t.metalId === 'Mg' || t.metalId === 'Zn') && fin(t) && t.ended !== 'acid' && S.gasMl(t) >= 200 && S.gasMl(t) <= 250; });
@@ -1973,25 +2064,25 @@ input.num { width: 130px; }
     if (!rx.occurs) {
       qs.push(mk('calc', { group: 'Thực nghiệm: ống ' + tube.id, parts: [{ type: 'num', label: 'V(H₂)', unit: 'mL', answer: 0, dec: 1, tol: 0.015 }],
         statement: head + 'Tính thể tích khí H<sub>2</sub> thoát ra (25&nbsp;°C, 1 bar), đơn vị mL.',
-        solution: '<p>Cu đứng sau H nên không phản ứng với axit loãng ⇒ không có H<sub>2</sub>: <b>V = 0 mL</b>.</p>' }));
+        solution: '<p>Cu đứng sau H nên không phản ứng với acid loãng ⇒ không có H<sub>2</sub>: <b>V = 0 mL</b>.</p>' }));
       return qs;
     }
     var vMl = st.nH2 * D.VM.dkc * 1000, f = U.fmt;
     var lim = st.limiting;
-    var limTxt = lim === 'metal' ? 'kim loại hết, axit dư' : (lim === 'acid' ? 'axit hết, kim loại dư' : 'kim loại và axit vừa đủ');
-    var sol = '<p>n<sub>' + m + '</sub> = ' + f(tube.massG, 2) + ' : ' + metal.M + ' = ' + f(st.nMetal, 4) + ' mol; n<sub>axit</sub> = ' + f(tube.conc, 2) + ' × ' + f(tube.volMl / 1000, 3) + ' = ' + f(st.nAcid, 4) + ' mol.</p>' +
+    var limTxt = lim === 'metal' ? 'kim loại hết, acid dư' : (lim === 'acid' ? 'acid hết, kim loại dư' : 'kim loại và acid vừa đủ');
+    var sol = '<p>n<sub>' + m + '</sub> = ' + f(tube.massG, 2) + ' : ' + metal.M + ' = ' + f(st.nMetal, 4) + ' mol; n<sub>acid</sub> = ' + f(tube.conc, 2) + ' × ' + f(tube.volMl / 1000, 3) + ' = ' + f(st.nAcid, 4) + ' mol.</p>' +
       '<p class="eq">' + rx.eqHtml + '</p>' +
-      '<p>n<sub>' + m + ' cần</sub> theo axit = ' + f(st.nAcid, 4) + ' × ' + A(a).h + ' : ' + metal.z + ' = ' + f(st.nAcid * A(a).h / metal.z, 4) + ' mol ' + (lim === 'both' ? '≈' : (lim === 'metal' ? '&gt;' : '&lt;')) + ' ' + f(st.nMetal, 4) + ' mol ⇒ ' + limTxt + '.</p>' +
+      '<p>n<sub>' + m + ' cần</sub> theo acid = ' + f(st.nAcid, 4) + ' × ' + A(a).h + ' : ' + metal.z + ' = ' + f(st.nAcid * A(a).h / metal.z, 4) + ' mol ' + (lim === 'both' ? '≈' : (lim === 'metal' ? '&gt;' : '&lt;')) + ' ' + f(st.nMetal, 4) + ' mol ⇒ ' + limTxt + '.</p>' +
       '<p>n<sub>H<sub>2</sub></sub> = ' + f(st.nH2, 4) + ' mol ⇒ V = ' + f(st.nH2, 4) + ' × 24,79 = <b>' + f(vMl, 1) + ' mL</b>.</p>' +
       '<p>n muối = ' + f(st.nSalt, 4) + ' mol ⇒ m muối = <b>' + f(st.mSalt, 3) + ' g</b>.</p>';
     var parts = [
       { type: 'num', label: 'V(H₂) lí thuyết', unit: 'mL', answer: vMl, dec: 1, tol: 0.015 },
       { type: 'num', label: 'm(' + rx.salt.name + ')', unit: 'gam', answer: st.mSalt, dec: 3, tol: 0.015 },
-      { type: 'choice', label: 'Chất còn dư sau phản ứng', options: [{ id: 'metal', text: m + ' còn dư (axit hết)' }, { id: 'acid', text: 'Axit còn dư (kim loại hết)' }, { id: 'both', text: 'Vừa đủ' }], answer: lim === 'metal' ? 'acid' : (lim === 'acid' ? 'metal' : 'both') }
+      { type: 'choice', label: 'Chất còn dư sau phản ứng', options: [{ id: 'metal', text: m + ' còn dư (acid hết)' }, { id: 'acid', text: 'Acid còn dư (kim loại hết)' }, { id: 'both', text: 'Vừa đủ' }], answer: lim === 'metal' ? 'acid' : (lim === 'acid' ? 'metal' : 'both') }
     ];
     qs.push(mk('calc', { group: 'Thực nghiệm: ống ' + tube.id, parts: parts, statement: head + 'Coi phản ứng xảy ra hoàn toàn. Tính thể tích khí H<sub>2</sub> (25&nbsp;°C, 1 bar, đơn vị mL), khối lượng muối và xác định chất dư.', solution: sol }));
     if (tube.ended === 'stalled') {
-      var ob = options('Lớp CaSO<sub>4</sub> ít tan bao quanh mẫu Ca ngăn axit tiếp xúc với kim loại', ['Ca đã hết hoàn toàn', 'H<sub>2</sub>SO<sub>4</sub> loãng hết axit', 'Ca đứng sau H nên không tan']);
+      var ob = options('Lớp CaSO<sub>4</sub> ít tan bao quanh mẫu Ca ngăn acid tiếp xúc với kim loại', ['Ca đã hết hoàn toàn', 'H<sub>2</sub>SO<sub>4</sub> loãng hết acid', 'Ca đứng sau H nên không tan']);
       qs.push(mk('mcq', { group: 'Thực nghiệm: ống ' + tube.id, prompt: 'Trong thí nghiệm của bạn phản ứng Ca + H<sub>2</sub>SO<sub>4</sub> dừng sớm dù Ca chưa hết. Nguyên nhân là', options: ob.options, answer: ob.answer,
         explain: D.whySpecial['Ca|H2SO4'] }));
     }
@@ -2022,13 +2113,13 @@ input.num { width: 130px; }
    * 12. Vận dụng thực tế                                              *
    * ================================================================ */
   var APPLIED = [
-    ['Trong phòng thí nghiệm, khí H<sub>2</sub> thường được điều chế bằng cách cho kim loại nào sau đây tác dụng với dung dịch HCl hoặc H<sub>2</sub>SO<sub>4</sub> loãng?', 'Zn (kẽm)', ['Cu (đồng)', 'Ag (bạc)', 'Au (vàng)'], 'Zn phản ứng êm dịu, dễ kiểm soát tốc độ; Cu, Ag, Au không đẩy được H<sub>2</sub>.'],
-    ['Khi cho mẩu Mg vào dung dịch axit, em chạm vào thành ống nghiệm thấy nóng lên. Điều đó chứng tỏ phản ứng', 'tỏa nhiệt', ['thu nhiệt', 'không có sự trao đổi năng lượng', 'không xảy ra'], 'Phản ứng của kim loại hoạt động với axit giải phóng năng lượng dưới dạng nhiệt.'],
-    ['Để pha loãng dung dịch axit sunfuric đặc thành dung dịch loãng dùng trong thí nghiệm, cách làm an toàn là', 'rót từ từ axit vào nước, khuấy nhẹ', ['rót nhanh nước vào axit', 'rót axit vào nước thật nhanh', 'đun nóng axit rồi mới thêm nước'], 'Axit sunfuric đặc tỏa rất nhiều nhiệt khi tan trong nước; rót axit vào nước từ từ để nhiệt phân tán, tránh bắn axit.'],
-    ['Không nên nấu hoặc để lâu thực phẩm chua (canh chua, giấm) trong nồi nhôm vì', 'axit trong thực phẩm có thể làm hòng lớp oxit bảo vệ và ăn mòn nhôm', ['nhôm đứng sau H nên không tan', 'nhôm không dẫn nhiệt', 'nước chua làm nhôm bền hơn'], 'Axit hòa tan lớp Al<sub>2</sub>O<sub>3</sub> bảo vệ rồi Al tác dụng với H<sup>+</sup>, làm nồi bị ăn mòn.'],
-    ['Ngâm đinh sắt gỉ trong dung dịch HCl loãng quá lâu. Sau khi hết gỉ vẫn thấy bọt khí thoát ra từ đinh vì', 'HCl tiếp tục tác dụng với sắt kim loại tạo H<sub>2</sub>', ['gỉ sắt tạo khí O<sub>2</sub>', 'Fe đứng sau H nên không tan', 'HCl làm nước bay hơi'], 'Fe + 2HCl → FeCl<sub>2</sub> + H<sub>2</sub>↑. Nên chỉ ngâm đủ thời gian cần thiết.'],
+    ['Trong phòng thí nghiệm, khí H<sub>2</sub> thường được điều chế bằng cách cho kim loại nào sau đây tác dụng với dung dịch HCl hoặc H<sub>2</sub>SO<sub>4</sub> loãng?', 'Zn (zinc)', ['Cu (copper)', 'Ag (silver)', 'Au (gold)'], 'Zn phản ứng êm dịu, dễ kiểm soát tốc độ; Cu, Ag, Au không đẩy được H<sub>2</sub>.'],
+    ['Khi cho mẩu Mg vào dung dịch acid, em chạm vào thành ống nghiệm thấy nóng lên. Điều đó chứng tỏ phản ứng', 'tỏa nhiệt', ['thu nhiệt', 'không có sự trao đổi năng lượng', 'không xảy ra'], 'Phản ứng của kim loại hoạt động với acid giải phóng năng lượng dưới dạng nhiệt.'],
+    ['Để pha loãng dung dịch sulfuric acid đặc thành dung dịch loãng dùng trong thí nghiệm, cách làm an toàn là', 'rót từ từ acid vào nước, khuấy nhẹ', ['rót nhanh nước vào acid', 'rót acid vào nước thật nhanh', 'đun nóng acid rồi mới thêm nước'], 'Sulfuric acid đặc tỏa rất nhiều nhiệt khi tan trong nước; rót acid vào nước từ từ để nhiệt phân tán, tránh bắn acid.'],
+    ['Không nên nấu hoặc để lâu thực phẩm chua (canh chua, giấm) trong nồi nhôm (aluminium) vì', 'acid trong thực phẩm có thể làm hòng lớp oxide bảo vệ và ăn mòn aluminium', ['aluminium đứng sau H nên không tan', 'aluminium không dẫn nhiệt', 'nước chua làm aluminium bền hơn'], 'Acid hòa tan lớp Al<sub>2</sub>O<sub>3</sub> bảo vệ rồi Al tác dụng với H<sup>+</sup>, làm nồi bị ăn mòn.'],
+    ['Ngâm đinh sắt (iron) gỉ trong dung dịch HCl loãng quá lâu. Sau khi hết gỉ vẫn thấy bọt khí thoát ra từ đinh vì', 'HCl tiếp tục tác dụng với kim loại iron tạo H<sub>2</sub>', ['gỉ sắt (rust) tạo khí O<sub>2</sub>', 'Fe đứng sau H nên không tan', 'HCl làm nước bay hơi'], 'Fe + 2HCl → FeCl<sub>2</sub> + H<sub>2</sub>↑. Nên chỉ ngâm đủ thời gian cần thiết.'],
     ['Đưa que đóm đang cháy lại gần miệng ống nghiệm khi vừa có nhiều khí H<sub>2</sub> thoát ra lẫn không khí có thể gây tiếng nổ nhỏ vì', 'H<sub>2</sub> trộn với không khí tạo hỗn hợp dễ cháy nổ', ['H<sub>2</sub> là khí không cháy', 'H<sub>2</sub> nặng hơn không khí', 'H<sub>2</sub> làm tắt que đóm'], 'Cần kiểm tra độ tinh khiết của H<sub>2</sub> trước khi đốt và không để ngọn lửa gần ống đang thoát khí mạnh.'],
-    ['Muốn thu khí H<sub>2</sub> điều chế từ Zn và axit, cách thu phù hợp là', 'đẩy nước (H<sub>2</sub> ít tan) hoặc úp ngược ống thu (H<sub>2</sub> nhẹ hơn không khí)', ['ngửa ống thu (H<sub>2</sub> nặng hơn không khí)', 'sục qua nước vôi trong', 'chỉ thu bằng cách đun nóng'], 'H<sub>2</sub> ít tan trong nước và nhẹ hơn không khí (M = 2).'],
+    ['Muốn thu khí H<sub>2</sub> điều chế từ Zn và acid, cách thu phù hợp là', 'đẩy nước (H<sub>2</sub> ít tan) hoặc úp ngược ống thu (H<sub>2</sub> nhẹ hơn không khí)', ['ngửa ống thu (H<sub>2</sub> nặng hơn không khí)', 'sục qua dung dịch calcium hydroxide (nước vôi trong)', 'chỉ thu bằng cách đun nóng'], 'H<sub>2</sub> ít tan trong nước và nhẹ hơn không khí (M = 2).'],
     ['Một học sinh muốn tăng tốc độ phản ứng giữa Zn và HCl loãng mà không đổi lượng chất. Cách <b>hợp lí</b> là', 'đun nhẹ dung dịch hoặc nghiền nhỏ Zn', ['pha loãng dung dịch HCl thêm nước', 'dùng khối Zn nguyên tảng lớn hơn', 'giảm nhiệt độ xuống 0&nbsp;°C'], 'Tăng nhiệt độ, tăng diện tích tiếp xúc (nghiền nhỏ) hoặc tăng nồng độ đều làm phản ứng nhanh hơn.']
   ];
   function genApplied() {
@@ -2093,18 +2184,18 @@ input.num { width: 130px; }
   var UI = CL.ui = CL.ui || {};
 
   var HINTS = {
-    mcq: 'Nhớ lại: kim loại đứng trước H trong dãy hoạt động hóa học mới đẩy được H₂ khỏi axit loãng.',
+    mcq: 'Nhớ lại: kim loại đứng trước H trong dãy hoạt động hóa học mới đẩy được H₂ khỏi acid loãng.',
     multi: 'Xét từng ý một; mỗi ý đúng cần có cơ sở từ dãy hoạt động hóa học hoặc phương trình phản ứng.',
     tf: 'Viết phương trình phản ứng ra nháp rồi đối chiếu với từng phát biểu.',
-    fill: 'Công thức muối: kim loại + gốc axit (Cl hoặc SO₄) theo hóa trị kim loại. Khí thoát ra là H₂.',
-    match: 'Xác định muối từ hóa trị của kim loại và gốc axit; xác định hiện tượng từ độ hoạt động của kim loại.',
-    writeEq: 'Kim loại + axit → muối + H₂. Cân bằng số nguyên tử mỗi nguyên tố hai vế (Al: 2Al + 6HCl).',
+    fill: 'Công thức muối: kim loại + gốc acid (Cl hoặc SO₄) theo hóa trị kim loại. Khí thoát ra là H₂.',
+    match: 'Xác định muối từ hóa trị của kim loại và gốc acid; xác định hiện tượng từ độ hoạt động của kim loại.',
+    writeEq: 'Kim loại + acid → muối + H₂. Cân bằng số nguyên tử mỗi nguyên tố hai vế (Al: 2Al + 6HCl).',
     balance: 'Đếm số nguyên tử mỗi nguyên tố ở hai vế; bắt đầu từ nguyên tố xuất hiện ở ít chất nhất.',
-    predict: 'Xét: kim loại có đứng trước H không? Có lớp oxit bảo vệ không? Muối tạo thành có tan không?',
+    predict: 'Xét: kim loại có đứng trước H không? Có lớp oxide bảo vệ không? Muối tạo thành có tan không?',
     explain: 'Giải thích dựa vào vị trí trong dãy hoạt động hóa học và chuyển electron giữa kim loại và H⁺.',
     calc: 'Làm theo thứ tự: tính số mol → viết và cân bằng PTHH → tỉ lệ mol → tính đại lượng đề hỏi. Kiểm tra điều kiện khí (đkc hay đktc).',
     lab: 'Đọc kĩ yêu cầu và chỉnh các thông số ở bảng chọn hóa chất trước khi bấm “Bắt đầu”.',
-    applied: 'Liên hệ với tính chất của kim loại và axit đã quan sát trong thí nghiệm.'
+    applied: 'Liên hệ với tính chất của kim loại và acid đã quan sát trong thí nghiệm.'
   };
 
   function mark(el, ok) { el.classList.remove('ok', 'bad'); if (ok === true) el.classList.add('ok'); else if (ok === false) el.classList.add('bad'); }
@@ -2418,6 +2509,324 @@ input.num { width: 130px; }
 
 </script>
 <script>
+/* predict.js – KHUNG DỰ ĐOÁN trước khi làm thí nghiệm.
+   Quy trình: học sinh nêu dự đoán (có phản ứng không? hiện tượng? dựa vào đâu? PTHH) → khóa dự đoán → mới được bấm “Bắt đầu”
+   → khi ống kết thúc, đối chiếu dự đoán với kiến thức chuẩn và phản ánh. Phần chấm điểm là logic thuần (kiểm thử bằng Node). */
+(function (root) {
+  'use strict';
+  var CL = root.CL = root.CL || {};
+  var D = CL.data, R = CL.reactions, G = CL.grading, U = CL.util;
+  var P = CL.predict = {};
+
+  /* ------------------------------------------------------------------ *
+   * Logic thuần                                                          *
+   * ------------------------------------------------------------------ */
+  P.expected = function (metalId, acidId) { return D.expect[metalId][acidId]; };
+
+  /* pred: { react:'yes'|'no', obs:[id...], reason:id, eq:string } ; trả về kết quả đối chiếu */
+  P.score = function (pred, metalId, acidId) {
+    /* Cách chấm: 1 điểm cho câu “có phản ứng không”; mỗi hiện tượng chắc chắn xảy ra (expected = true) là 1 điểm khi em chọn đúng,
+       mỗi hiện tượng em chọn sai (expected = false) bị trừ 1 điểm (không âm). Không chọn các ý sai KHÔNG được cộng điểm. */
+    var exp = P.expected(metalId, acidId), items = [], hits = 0, wrongPicks = 0, nTrue = 0;
+    var reactOk = (pred.react === 'yes') === exp.react;
+    D.predictObs.forEach(function (o) {
+      var e = exp[o.id], c = pred.obs.indexOf(o.id) >= 0;
+      var graded = e !== null && e !== undefined;
+      var good = graded ? (c === e) : null;
+      if (graded && e === true) { nTrue++; if (c) hits++; }
+      if (graded && e === false && c) wrongPicks++;
+      items.push({ id: o.id, label: o.label, predicted: c, expected: e, graded: graded, ok: good });
+    });
+    var total = 1 + nTrue, ok = (reactOk ? 1 : 0) + Math.max(0, hits - wrongPicks);
+    var rx = R.getReaction(metalId, acidId), eqRes = null;
+    if (pred.eq && String(pred.eq).trim() && exp.react) eqRes = G.gradeEquation(pred.eq, rx.eqText);
+    var reason = pred.reason === 'series'
+      ? 'Cơ sở dự đoán đúng hướng: xét vị trí của kim loại so với H trong dãy hoạt động hóa học.'
+      : 'Cơ sở tốt nhất để dự đoán là vị trí của kim loại so với H trong dãy hoạt động hóa học (không dựa vào màu sắc, độ cứng hay khối lượng riêng).';
+    return { reactOk: reactOk, items: items, ok: ok, total: total, pct: Math.round(100 * ok / total), eq: eqRes, reasonMsg: reason, reasonOk: pred.reason === 'series' };
+  };
+
+  /* Kiểm tra tính nhất quán của bài dự đoán trước khi khóa. Trả về chuỗi lỗi hoặc '' */
+  P.validate = function (d) {
+    if (!d.react) return 'Hãy trả lời câu 1: phản ứng có xảy ra không?';
+    if (!d.reason) return 'Hãy chọn câu 3: em dựa vào đâu để dự đoán?';
+    var noneIdx = d.obs.indexOf('none') >= 0;
+    if (d.react === 'yes' && noneIdx) return 'Em dự đoán có phản ứng nhưng lại chọn “Không có hiện tượng gì”. Hãy xem lại.';
+    if (d.react === 'no' && d.obs.some(function (x) { return x !== 'none'; })) return 'Em dự đoán không có phản ứng nên chỉ có thể chọn “Không có hiện tượng gì”.';
+    if (d.react === 'yes' && d.obs.length === 0) return 'Hãy chọn ít nhất một hiện tượng em dự đoán sẽ quan sát được (câu 2).';
+    if (d.obs.indexOf('gasNow') >= 0 && d.obs.indexOf('gasLate') >= 0) return 'Không thể vừa có khí ngay lập tức vừa chưa có khí lúc đầu. Hãy chọn một.';
+    return '';
+  };
+
+  /* ------------------------------------------------------------------ *
+   * Giao diện (chỉ chạy trong trình duyệt)                               *
+   * ------------------------------------------------------------------ */
+  P.create = function (host, api) {
+    var h = U.h, preds = [], drafts = [], required = true, lastKey = '';
+
+    function pairOf(t) { return t.metalId + '|' + t.acidId; }
+    function cur(i) { var t = api.tubes()[i], p = preds[i]; if (p && p.pair !== pairOf(t)) { preds[i] = null; p = null; } return p; }
+    function draft(i) { if (!drafts[i]) drafts[i] = { react: '', obs: [], reason: '', eq: '' }; return drafts[i]; }
+    function label(id) { return D.predictObs.filter(function (o) { return o.id === id; })[0].label; }
+    function reasonLabel(id) { return D.predictReasons.filter(function (o) { return o.id === id; })[0].label; }
+
+    function summaryNode(p) {
+      var ul = h('ul', { class: 'pred-sum' },
+        h('li', null, h('b', { text: 'Phản ứng: ' }), p.react === 'yes' ? 'có xảy ra' : 'không xảy ra'),
+        h('li', null, h('b', { text: 'Hiện tượng dự đoán: ' }), p.obs.map(label).join('; ') || '—'),
+        h('li', null, h('b', { text: 'Cơ sở: ' }), reasonLabel(p.reason)));
+      if (p.eq && p.eq.trim()) ul.appendChild(h('li', null, h('b', { text: 'Phương trình dự đoán: ' }), p.eq));
+      return ul;
+    }
+
+    function formNode(i, t) {
+      var d = draft(i), form = h('div', { class: 'pred-form' });
+      var err = h('div', { class: 'pred-err', role: 'alert' });
+      var upd = function () { err.textContent = ''; };
+
+      /* câu 1 */
+      var g1 = h('fieldset', null, h('legend', { text: '1. Theo em, phản ứng có xảy ra không?' }));
+      [['yes', 'Có, phản ứng xảy ra'], ['no', 'Không, không có phản ứng']].forEach(function (o) {
+        var inp = h('input', { type: 'radio', name: 'pr-react-' + i, value: o[0] });
+        inp.checked = d.react === o[0];
+        inp.addEventListener('change', function () { d.react = o[0]; upd(); });
+        g1.appendChild(h('label', { class: 'opt' }, inp, h('span', { class: 'opt-text', text: o[1] })));
+      });
+      /* câu 2 */
+      var g2 = h('fieldset', null, h('legend', { text: '2. Em dự đoán sẽ quan sát được hiện tượng nào? (chọn tất cả ý em cho là đúng)' }));
+      D.predictObs.forEach(function (o) {
+        var inp = h('input', { type: 'checkbox', value: o.id });
+        inp.checked = d.obs.indexOf(o.id) >= 0;
+        inp.addEventListener('change', function () {
+          d.obs = d.obs.filter(function (x) { return x !== o.id; }); if (inp.checked) d.obs.push(o.id); upd();
+        });
+        g2.appendChild(h('label', { class: 'opt' }, inp, h('span', { class: 'opt-text', text: o.label })));
+      });
+      /* câu 3 */
+      var g3 = h('fieldset', null, h('legend', { text: '3. Em dựa vào đâu để dự đoán như vậy?' }));
+      D.predictReasons.forEach(function (o) {
+        var inp = h('input', { type: 'radio', name: 'pr-reason-' + i, value: o.id });
+        inp.checked = d.reason === o.id;
+        inp.addEventListener('change', function () { d.reason = o.id; upd(); });
+        g3.appendChild(h('label', { class: 'opt' }, inp, h('span', { class: 'opt-text', text: o.label })));
+      });
+      /* câu 4 */
+      var g4 = h('fieldset', null, h('legend', { text: '4. (Không bắt buộc) Viết phương trình hóa học em dự đoán' }));
+      var eq = h('input', { type: 'text', class: 'eq-input', placeholder: 'Ví dụ: Zn + 2HCl -> ZnCl2 + H2   (nếu không phản ứng, để trống)', autocomplete: 'off', spellcheck: 'false', 'aria-label': 'phương trình dự đoán' });
+      eq.value = d.eq || '';
+      eq.addEventListener('input', function () { d.eq = eq.value; });
+      g4.appendChild(eq);
+
+      var lock = h('button', { type: 'button', class: 'btn primary', onclick: function () {
+        var msg = P.validate(d);
+        if (msg) { err.textContent = msg; return; }
+        preds[i] = { pair: pairOf(t), react: d.react, obs: d.obs.slice(), reason: d.reason, eq: d.eq || '', locked: true, graded: false, reflect: '' };
+        api.say('Đã khóa dự đoán của ống ' + (i + 1) + '. Bây giờ em có thể bấm “Bắt đầu phản ứng”.');
+        lastKey = ''; render(); api.refreshButtons();
+      } }, '🔒 Khóa dự đoán');
+      form.appendChild(g1); form.appendChild(g2); form.appendChild(g3); form.appendChild(g4);
+      form.appendChild(err);
+      form.appendChild(h('div', { class: 'q-actions' }, lock, h('span', { class: 'muted', text: 'Sau khi khóa, em mới được bấm “Bắt đầu phản ứng”.' })));
+      return form;
+    }
+
+    function compareNode(i, t, p) {
+      var res = p.result || (p.result = P.score(p, t.metalId, t.acidId));
+      var wrap = h('div', { class: 'pred-cmp' });
+      wrap.appendChild(h('div', { class: 'pred-score ' + (res.pct >= 80 ? 'good' : (res.pct >= 50 ? 'mid' : 'low')) }, 'Dự đoán đúng ' + res.ok + '/' + res.total + ' ý (' + res.pct + '%)'));
+      var tbl = h('table', { class: 'pred-table' }, h('thead', null, h('tr', null, h('th', { text: 'Nội dung' }), h('th', { text: 'Em dự đoán' }), h('th', { text: 'Kiến thức chuẩn' }), h('th', { text: '' }))));
+      var tb = h('tbody');
+      tb.appendChild(h('tr', { class: res.reactOk ? 'ok' : 'bad' }, h('td', { text: 'Phản ứng có xảy ra?' }), h('td', { text: p.react === 'yes' ? 'Có' : 'Không' }), h('td', { text: P.expected(t.metalId, t.acidId).react ? 'Có' : 'Không' }), h('td', { text: res.reactOk ? '✔' : '✘' })));
+      res.items.forEach(function (it) {
+        if (!it.graded && !it.predicted) return;
+        tb.appendChild(h('tr', { class: it.graded ? (it.ok ? 'ok' : 'bad') : 'neutral' }, h('td', { text: it.label }),
+          h('td', { text: it.predicted ? 'Có' : 'Không' }), h('td', { text: it.graded ? (it.expected ? 'Có' : 'Không') : 'tùy điều kiện' }), h('td', { text: it.graded ? (it.ok ? '✔' : '✘') : '–' })));
+      });
+      tbl.appendChild(tb); wrap.appendChild(h('div', { class: 'table-wrap' }, tbl));
+      wrap.appendChild(h('p', { class: res.reasonOk ? 'pred-reason ok' : 'pred-reason', text: res.reasonMsg }));
+      if (res.eq) wrap.appendChild(h('p', { class: 'pred-eq ' + (res.eq.score === 1 ? 'ok' : ''), html: 'Phương trình dự đoán: ' + U.esc(p.eq) + ' → ' + res.eq.msg }));
+      var rx = R.getReaction(t.metalId, t.acidId);
+      wrap.appendChild(h('p', { class: 'pred-why', html: '<b>Giải thích:</b> ' + rx.why }));
+      wrap.appendChild(h('p', { class: 'muted', text: 'Cột “Kiến thức chuẩn” áp dụng cho điều kiện thường (acid khoảng 1 M, 25 °C). Hiện tượng em quan sát được trong thí nghiệm này ghi ở khu vực 3; nếu khác, hãy tìm nguyên nhân (lượng chất, nồng độ, nhiệt độ).' }));
+      var ta = h('textarea', { rows: '2', class: 'pred-reflect', placeholder: 'Em rút ra điều gì? Điều gì khác với dự đoán của em?', 'aria-label': 'Phản ánh sau thí nghiệm' });
+      ta.value = p.reflect || ''; ta.addEventListener('input', function () { p.reflect = ta.value; });
+      wrap.appendChild(h('label', { class: 'pred-reflect-label', text: 'Phản ánh của em (không chấm điểm):' })); wrap.appendChild(ta);
+      return wrap;
+    }
+
+    function render(force) {
+      var i = api.selected(), t = api.tubes()[i], p = cur(i);
+      var key = [i, t.metalId, t.acidId, t.status, p ? (p.locked ? 'L' : 'U') : 'N', p && p.graded ? 'G' : ''].join('|');
+      if (!force && key === lastKey) return;
+      lastKey = key;
+      host.innerHTML = '';
+      var title = h('h3', { class: 'pred-title' }, '🤔 Khung dự đoán – Ống ' + (i + 1) + (t.metalId && t.acidId ? ': ' + D.metals[t.metalId].name + ' + ' + D.acids[t.acidId].name : ''));
+      host.appendChild(title);
+      if (!(t.metalId && t.acidId)) { host.appendChild(h('p', { class: 'muted', text: 'Hãy chọn một kim loại và một dung dịch acid cho ống này. Khung dự đoán sẽ mở ra để em dự đoán hiện tượng trước khi làm thí nghiệm.' })); return; }
+      if (t.status === 'ready') {
+        if (p && p.locked) {
+          host.appendChild(h('p', { class: 'pred-locked', text: '🔒 Đã khóa dự đoán. Bấm “Bắt đầu phản ứng” để kiểm chứng.' }));
+          host.appendChild(summaryNode(p));
+          host.appendChild(h('button', { type: 'button', class: 'btn small', onclick: function () { var dd = draft(i); dd.react = p.react; dd.obs = p.obs.slice(); dd.reason = p.reason; dd.eq = p.eq; preds[i] = null; api.say('Em có thể sửa dự đoán rồi khóa lại.'); lastKey = ''; render(); api.refreshButtons(); } }, '✎ Sửa lại dự đoán'));
+        } else {
+          host.appendChild(h('p', { class: 'pred-intro', html: 'Hãy <b>dự đoán trước</b>, rồi mới làm thí nghiệm. Gợi ý: nhìn vị trí của kim loại trong <b>dãy hoạt động hóa học</b> ở trên.' }));
+          host.appendChild(formNode(i, t));
+        }
+        return;
+      }
+      if (t.status === 'running' || t.status === 'paused') {
+        if (p && p.locked) { host.appendChild(summaryNode(p)); host.appendChild(h('p', { class: 'muted', text: 'Em hãy quan sát bàn thí nghiệm và đọc “Hiện tượng quan sát” ở khu vực 3 để đối chiếu với dự đoán. Khi ống kết thúc, hệ thống sẽ so sánh giúp em.' })); }
+        else host.appendChild(h('p', { class: 'muted', text: 'Ống này được chạy mà chưa có dự đoán (chế độ “bắt buộc dự đoán” đang tắt).' }));
+        return;
+      }
+      if (t.status === 'done') {
+        if (p && p.locked) host.appendChild(compareNode(i, t, p));
+        else host.appendChild(h('p', { class: 'muted', text: 'Ống này chưa có dự đoán trước. Lần sau hãy dự đoán trước khi bấm “Bắt đầu phản ứng” để so sánh với kết quả.' }));
+      }
+    }
+
+    return {
+      render: render,
+      isLocked: function (i) { var p = cur(i); return !!(p && p.locked); },
+      invalidate: function (i) { preds[i] = null; drafts[i] = null; lastKey = ''; },
+      required: function () { return required; },
+      setRequired: function (b) { required = !!b; },
+      /* chấm khi ống kết thúc, ghi vào tiến độ */
+      tick: function () {
+        api.tubes().forEach(function (t, i) {
+          var p = cur(i);
+          if (p && p.locked && !p.graded && t.status === 'done') {
+            p.graded = true; p.result = P.score(p, t.metalId, t.acidId);
+            G.store.record('pred-' + (i + 1) + '-' + Date.now().toString(36), p.result.pct / 100, 'Dự đoán trước thí nghiệm');
+            lastKey = '';
+          }
+        });
+        render();
+      },
+      info: function (i) { var p = cur(i); return p ? { react: p.react, pct: p.result ? p.result.pct : null, reflect: p.reflect || '' } : null; }
+    };
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+/* series.js – DÃY HOẠT ĐỘNG HÓA HỌC trực quan: thanh kim loại theo độ hoạt động giảm dần, mốc H, tô sáng kim loại đang dùng
+   trong các ống, chạm vào kim loại của phòng thí nghiệm để thả vào ống đang chọn. */
+(function (root) {
+  'use strict';
+  var CL = root.CL = root.CL || {};
+  var D = CL.data, U = CL.util;
+  var S = CL.series = {};
+
+  function mix(a, b, k) { return Math.round(a + (b - a) * k); }
+  function cellColor(idx, n, hIdx) {
+    if (idx === hIdx) return '#16798a';
+    var k = idx < hIdx ? idx / (hIdx) : (idx - hIdx - 1) / Math.max(1, n - hIdx - 2);
+    if (idx < hIdx) return 'rgb(' + mix(214, 235, k) + ',' + mix(70, 150, k) + ',' + mix(58, 70, k) + ')';        // đỏ cam → vàng cam
+    return 'rgb(' + mix(150, 190, k) + ',' + mix(160, 170, k) + ',' + mix(172, 150, k) + ')';                       // xám xanh → xám vàng
+  }
+
+  /* api: { tubes(), selected(), assignMetal(id), colors:[...] } */
+  S.create = function (host, api) {
+    var h = U.h, items = D.series, n = items.length;
+    var hIdx = items.map(function (x) { return x.s; }).indexOf('H');
+    var cells = {}, lastState = '';
+
+    var strip = h('div', { class: 'series-strip', style: { gridTemplateColumns: 'repeat(' + n + ', minmax(52px, 1fr))' } });
+    strip.appendChild(h('div', { class: 'brace left', style: { gridColumn: '1 / span ' + hIdx }, html: '<b>Đứng trước H</b>: đẩy được H<sub>2</sub> ra khỏi dung dịch acid loãng (HCl, H<sub>2</sub>SO<sub>4</sub> loãng)' }));
+    strip.appendChild(h('div', { class: 'brace mid', style: { gridColumn: (hIdx + 1) + ' / span 1' }, text: 'mốc' }));
+    strip.appendChild(h('div', { class: 'brace right', style: { gridColumn: (hIdx + 2) + ' / span ' + (n - hIdx - 1) }, html: '<b>Đứng sau H</b>: không đẩy được H<sub>2</sub> ra khỏi acid loãng' }));
+
+    items.forEach(function (it, idx) {
+      var lab = !!D.metals[it.s];
+      var tag = lab ? 'button' : 'div';
+      var props = { class: 's-cell' + (lab ? ' lab' : '') + (idx === hIdx ? ' hyd' : ''), style: { background: cellColor(idx, n, hIdx), gridColumn: String(idx + 1), gridRow: '2' }, 'data-sym': it.s };
+      if (lab) { props.type = 'button'; props['aria-label'] = it.s + ' – ' + it.n + ': thả vào ống đang chọn'; props.onclick = function () { api.assignMetal(it.s); }; }
+      else props['aria-label'] = it.s + ' – ' + it.n;
+      var cell = h(tag, props, h('span', { class: 's-sym', text: it.s }), h('span', { class: 's-name', text: it.n }), h('span', { class: 's-pins' }));
+      cells[it.s] = cell; strip.appendChild(cell);
+    });
+
+    var status = h('div', { class: 'series-status', 'aria-live': 'polite' });
+    var body = h('div', { class: 'series-body' },
+      h('div', { class: 'series-axis', html: '<span>Độ hoạt động hóa học giảm dần</span><i></i>' }),
+      h('div', { class: 'series-scroll' }, strip), status,
+      h('p', { class: 'muted small', html: 'Các kim loại viền đậm (Ca, Mg, Al, Zn, Fe, Cu) dùng được trong phòng thí nghiệm này; chạm vào để thả vào ống đang chọn. K, Na không dùng vì phản ứng rất mạnh với nước. Các số ①②③④ cho biết kim loại đang có trong ống nào.' }));
+    var det = h('details', { class: 'card series-card', open: true }, h('summary', null, h('b', { text: 'Dãy hoạt động hóa học của kim loại' }), h('span', { class: 'muted', text: ' – dùng để dự đoán kim loại nào phản ứng với acid loãng' })), body);
+    host.appendChild(det);
+
+    var CIRC = ['①', '②', '③', '④'];
+    function update() {
+      var ts = api.tubes(), sel = api.selected();
+      var st = ts.map(function (t) { return (t.metalId || '-'); }).join(',') + '|' + sel;
+      if (st === lastState) return; lastState = st;
+      Object.keys(cells).forEach(function (k) { cells[k].classList.remove('sel'); cells[k].querySelector('.s-pins').innerHTML = ''; });
+      ts.forEach(function (t, i) {
+        if (!t.metalId || !cells[t.metalId]) return;
+        var pin = h('span', { class: 'pin', style: { color: api.colors[i] }, text: CIRC[i] }); cells[t.metalId].querySelector('.s-pins').appendChild(pin);
+      });
+      var tm = ts[sel].metalId;
+      if (tm && cells[tm]) cells[tm].classList.add('sel');
+      if (tm) {
+        var idx = items.map(function (x) { return x.s; }).indexOf(tm);
+        var side = idx < hIdx ? 'TRƯỚC' : 'SAU';
+        status.innerHTML = 'Ống ' + (sel + 1) + ': <b>' + tm + '</b> (' + D.metals[tm].name + ') đứng <b>' + side + ' H</b> trong dãy hoạt động hóa học.';
+      } else status.textContent = 'Chọn một kim loại cho ống ' + (sel + 1) + ' để xem vị trí của nó trong dãy.';
+    }
+    return { update: update };
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+/* teacher.js – TAB "DÀNH CHO GIÁO VIÊN": quy trình dạy học 5 bước với mô phỏng và gợi ý đối chiếu Khung năng lực số
+   cho người học (Thông tư 02/2025/TT-BGDĐT). Nội dung đối chiếu là GỢI Ý để giáo viên tự rà soát, không phải kết luận chính thức. */
+(function (root) {
+  'use strict';
+  var CL = root.CL = root.CL || {};
+  var U = CL.util, h = U.h;
+  var T = CL.teacher = {};
+
+  T.flow = [
+    ['Mở đầu – tình huống', 'Nêu tình huống thực tế (vì sao đinh sắt ngâm trong dung dịch acid sủi bọt, vì sao đồng thì không?). HS xem <b>dãy hoạt động hóa học</b> ở đầu tab Phòng thí nghiệm.'],
+    ['Dự đoán', 'HS điền <b>Khung dự đoán</b> (có phản ứng không, hiện tượng, cơ sở dự đoán, phương trình) và bấm <b>Khóa dự đoán</b> trước khi được làm thí nghiệm. Có thể cho thảo luận theo cặp/nhóm.'],
+    ['Làm thí nghiệm ảo', 'HS thả kim loại, rót acid, chỉnh khối lượng – thể tích – nồng độ – nhiệt độ; dùng 4 ống để so sánh; quan sát hiện tượng, đồ thị thể tích H<sub>2</sub>.'],
+    ['Đối chiếu – giải thích', 'Hệ thống so sánh dự đoán với kết quả. HS giải thích chỗ sai lệch (lượng chất, nồng độ, lớp oxide của Al, lớp CaSO<sub>4</sub> bám trên Ca…) và ghi phần <b>phản ánh</b>.'],
+    ['Luyện tập – vận dụng', 'Làm bài tập sau thí nghiệm, 12 dạng bài tính toán, nhiệm vụ thiết kế (ví dụ thu 200–250 mL H<sub>2</sub>); xem tab Tiến độ.']
+  ];
+
+  /* [mã NL, tên năng lực, hoạt động gợi ý trong mô phỏng] */
+  T.nls = [
+    ['1.1', 'Duyệt, tìm kiếm và lọc dữ liệu, thông tin và nội dung số', 'Đọc dãy hoạt động, bảng kết quả, đồ thị thể tích khí để tìm thông tin cần cho dự đoán.'],
+    ['1.2', 'Đánh giá dữ liệu, thông tin và nội dung số', 'So sánh dự đoán với kết quả; nhận ra giới hạn của mô phỏng định tính (tốc độ chỉ để so sánh).'],
+    ['1.3', 'Quản lý dữ liệu, thông tin và nội dung số', 'Ghi lại kết quả các ống (bảng, tiến độ) để lưu và đối chiếu; có thể cho HS chụp/chép số liệu vào báo cáo.'],
+    ['2.4', 'Hợp tác thông qua công nghệ số', 'Cho nhóm 2–4 HS chia nhau các ống, thống nhất dự đoán rồi cùng giải thích (tổ chức của giáo viên).'],
+    ['3.1', 'Phát triển nội dung số', 'HS soạn báo cáo/poster/slide trình bày kết quả và kết luận từ thí nghiệm.'],
+    ['4.4', 'Bảo vệ môi trường', 'Thảo luận: thí nghiệm ảo giảm hóa chất, chất thải; nêu quy tắc an toàn khi làm thí nghiệm thật.'],
+    ['5.2', 'Xác định nhu cầu và giải pháp công nghệ', 'HS lập luận khi nào dùng mô phỏng, khi nào cần thí nghiệm thật.'],
+    ['5.3', 'Sử dụng sáng tạo công nghệ số', 'Nhiệm vụ thiết kế thí nghiệm trên mô phỏng (chọn lượng kim loại/acid dư để thu đủ khí).'],
+    ['6.3', 'Đánh giá trí tuệ nhân tạo', 'Website <b>không dùng AI</b>. Nếu giáo viên cho HS hỏi công cụ AI về bài này, có thể yêu cầu HS đối chiếu câu trả lời AI với kết quả mô phỏng.']
+  ];
+
+  T.build = function (host) {
+    host.innerHTML = '';
+    var card = h('div', { class: 'card teacher' }, h('h2', { text: 'Dành cho giáo viên' }),
+      h('p', { class: 'muted', text: 'Gợi ý tổ chức dạy học với mô phỏng và đối chiếu với Khung năng lực số cho người học (Thông tư 02/2025/TT-BGDĐT).' }));
+    card.appendChild(h('h3', { text: 'Quy trình 5 bước' }));
+    var ol = h('ol', { class: 'flow' });
+    T.flow.forEach(function (s) { ol.appendChild(h('li', null, h('b', { text: s[0] + ': ' }), h('span', { html: s[1] }))); });
+    card.appendChild(ol);
+    card.appendChild(h('h3', { text: 'Đối chiếu gợi ý với Khung năng lực số' }));
+    var tb = h('tbody');
+    T.nls.forEach(function (r) { tb.appendChild(h('tr', null, h('td', { text: r[0] }), h('td', { text: r[1] }), h('td', { html: r[2] }))); });
+    card.appendChild(h('div', { class: 'table-wrap' }, h('table', { class: 'nls-table' }, h('thead', null, h('tr', null, h('th', { text: 'Mã' }), h('th', { text: 'Năng lực thành phần' }), h('th', { text: 'Hoạt động gợi ý với mô phỏng' }))), tb)));
+    card.appendChild(h('p', { class: 'muted', text: 'Lưu ý: mã và tên năng lực lấy từ bản Khung năng lực số bản biên tập; thầy/cô vui lòng đối chiếu với văn bản chính thức của Thông tư 02/2025/TT-BGDĐT và chọn mức độ phù hợp với lớp mình dạy. Bảng này là gợi ý, không phải đánh giá chính thức.' }));
+    host.appendChild(card);
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
 /* lab-view.js – GIAO DIỆN PHÒNG THÍ NGHIỆM: bảng chọn hóa chất (khu vực 1), bàn thí nghiệm canvas (khu vực 2),
    kết quả thí nghiệm (khu vực 3), nhiệm vụ thực hành và bài tập sau thí nghiệm. Logic hóa học nằm ở reactions.js / simulation.js. */
 (function (root) {
@@ -2430,6 +2839,7 @@ input.num { width: 130px; }
   var TUBE_COLORS = ['#2f6fdb', '#d9534f', '#2e9d62', '#b8860b'];
 
   var tubes = [], views = [], selected = 0, speed = 5, paused = false;
+  var pred = null, ser = null;
   var els = {}, lastFrame = 0, lastPanel = 0, lastTask = 0, dropTarget = -1, pendingChip = null;
   var taskDone = {};
 
@@ -2450,7 +2860,7 @@ input.num { width: 130px; }
         h('span', { class: 'chip-sym', text: m.symbol }), h('span', { class: 'chip-name', text: m.name }));
       metalChips.appendChild(chip);
     });
-    var acidChips = h('div', { class: 'chips', role: 'group', 'aria-label': 'Danh sách axit' });
+    var acidChips = h('div', { class: 'chips', role: 'group', 'aria-label': 'Danh sách acid' });
     D.acidOrder.forEach(function (id) {
       var a = D.acids[id];
       var chip = h('button', { type: 'button', class: 'chip acid', draggable: 'true', 'data-kind': 'acid', 'data-id': id, title: a.name },
@@ -2468,7 +2878,7 @@ input.num { width: 130px; }
     els.paramBox = h('div', { class: 'params' },
       slider('massG', 'Lượng kim loại', 0.05, 5, 0.05, 'g'),
       slider('volMl', 'Thể tích dung dịch', 5, 25, 1, 'mL'),
-      slider('conc', 'Nồng độ axit', 0.1, 3, 0.1, 'M'),
+      slider('conc', 'Nồng độ acid', 0.1, 3, 0.1, 'M'),
       slider('tempC', 'Nhiệt độ', 20, 60, 5, '°C'));
     els.dropper = h('div', { class: 'dropper' },
       h('span', { class: 'dropper-label', text: 'Ống nhỏ giọt:' }),
@@ -2479,32 +2889,37 @@ input.num { width: 130px; }
     var tools = h('ul', { class: 'toolslist' },
       h('li', null, h('b', { text: 'Giá đỡ ống nghiệm: ' }), 'có 4 ống để làm nhiều thí nghiệm song song.'),
       h('li', null, h('b', { text: 'Kẹp gắp: ' }), 'kéo (hoặc chạm) mẫu kim loại để thả vào ống.'),
-      h('li', null, h('b', { text: 'Bình đựng dung dịch: ' }), 'kéo (hoặc chạm) bình axit để rót vào ống.'),
+      h('li', null, h('b', { text: 'Bình đựng dung dịch: ' }), 'kéo (hoặc chạm) bình acid để rót vào ống.'),
       h('li', null, h('b', { text: 'Cốc đong, ống nhỏ giọt: ' }), 'chỉnh thể tích dung dịch ở thanh trượt hoặc nút ± 1 mL.'));
 
     var area1 = h('aside', { class: 'card area1', 'aria-labelledby': 'h-a1' },
       h('h2', { id: 'h-a1' }, h('span', { class: 'area-no', text: '1' }), 'Bảng chọn hóa chất'),
       h('h3', { text: 'Kim loại' }), metalChips,
-      h('h3', { text: 'Dung dịch axit' }), acidChips,
+      h('h3', { text: 'Dung dịch acid' }), acidChips,
       h('h3', { text: 'Thông số thí nghiệm' }),
       h('div', { class: 'sel-tube', html: 'Đang chọn: <b id="sel-name">Ống 1</b>' }),
       els.paramBox, els.dropper, els.paramNote,
       h('h3', { text: 'Dụng cụ' }), tools);
 
     /* ---- Khu vực 2: bàn thí nghiệm ---- */
-    els.canvas = h('canvas', { width: W, height: H, class: 'bench-canvas', role: 'img', 'aria-label': 'Bàn thí nghiệm với 4 ống nghiệm. Kéo kim loại và axit vào ống để thực hiện.' });
-    els.status = h('div', { class: 'bench-status', 'aria-live': 'polite', text: 'Kéo kim loại và axit vào một ống nghiệm, hoặc chạm vào ống rồi chạm vào chất cần dùng.' });
+    els.canvas = h('canvas', { width: W, height: H, class: 'bench-canvas', role: 'img', 'aria-label': 'Bàn thí nghiệm với 4 ống nghiệm. Kéo kim loại và acid vào ống để thực hiện.' });
+    els.status = h('div', { class: 'bench-status', 'aria-live': 'polite', text: 'Kéo kim loại và acid vào một ống nghiệm, hoặc chạm vào ống rồi chạm vào chất cần dùng.' });
     var tubeSel = h('div', { class: 'tube-select', role: 'group', 'aria-label': 'Chọn ống nghiệm' });
     for (var t = 0; t < N_TUBES; t++) (function (k) {
       tubeSel.appendChild(h('button', { type: 'button', class: 'btn tube-btn', 'data-tube': k, onclick: function () { selectTube(k); } }, 'Ống ' + (k + 1)));
     })(t);
     els.tubeBtns = tubeSel;
 
+    els.predictHost = h('div', { class: 'predict-card', id: 'predict-host' });
+    els.reqBox = h('input', { type: 'checkbox', id: 'pred-required', checked: true });
+    els.reqBox.addEventListener('change', function () { pred.setRequired(els.reqBox.checked); updateButtons(); say(els.reqBox.checked ? 'Đã bật: phải dự đoán trước khi làm thí nghiệm.' : 'Đã tắt chế độ bắt buộc dự đoán.'); });
+    els.reqLabel = h('label', { class: 'pred-toggle' }, els.reqBox, ' Bắt buộc dự đoán trước khi làm thí nghiệm');
+
     els.btnStart = h('button', { type: 'button', class: 'btn primary', onclick: function () { startTube(selected); } }, '▶ Bắt đầu phản ứng');
     els.btnPause = h('button', { type: 'button', class: 'btn', onclick: function () { pauseTube(selected); } }, '⏸ Tạm dừng');
     els.btnResume = h('button', { type: 'button', class: 'btn', onclick: function () { resumeTube(selected); } }, '⏵ Tiếp tục');
-    els.btnReset = h('button', { type: 'button', class: 'btn', onclick: function () { S.reset(tubes[selected]); resetView(selected); refresh(); say('Đã đặt lại ống ' + (selected + 1) + ' (giữ nguyên hóa chất).'); } }, '↺ Đặt lại ống');
-    els.btnClear = h('button', { type: 'button', class: 'btn', onclick: function () { S.clear(tubes[selected]); resetView(selected); refresh(); say('Đã dọn sạch ống ' + (selected + 1) + '.'); } }, '🧹 Dọn ống');
+    els.btnReset = h('button', { type: 'button', class: 'btn', onclick: function () { S.reset(tubes[selected]); pred.invalidate(selected); resetView(selected); refresh(); say('Đã đặt lại ống ' + (selected + 1) + ' (giữ nguyên hóa chất).'); } }, '↺ Đặt lại ống');
+    els.btnClear = h('button', { type: 'button', class: 'btn', onclick: function () { S.clear(tubes[selected]); pred.invalidate(selected); resetView(selected); refresh(); say('Đã dọn sạch ống ' + (selected + 1) + '.'); } }, '🧹 Dọn ống');
     els.speed = h('select', { 'aria-label': 'Tốc độ mô phỏng' },
       [['1', '×1 (thời gian thật)'], ['5', '×5'], ['20', '×20'], ['100', '×100']].map(function (o) { var op = h('option', { value: o[0], text: o[1] }); if (o[0] === '5') op.selected = true; return op; }));
     els.speed.addEventListener('change', function () { speed = parseFloat(els.speed.value); });
@@ -2513,11 +2928,11 @@ input.num { width: 130px; }
       h('button', { type: 'button', class: 'btn small', onclick: startAll }, '▶ Bắt đầu tất cả'),
       h('button', { type: 'button', class: 'btn small', onclick: function () { paused = !paused; this.textContent = paused ? '⏵ Tiếp tục tất cả' : '⏸ Tạm dừng tất cả'; say(paused ? 'Đã tạm dừng tất cả.' : 'Tiếp tục mô phỏng.'); } }, '⏸ Tạm dừng tất cả'),
       h('button', { type: 'button', class: 'btn small', onclick: loadDemo }, 'Nạp bộ so sánh mẫu'),
-      h('button', { type: 'button', class: 'btn small', onclick: function () { tubes.forEach(function (t, i) { S.clear(t); resetView(i); }); refresh(); say('Đã dọn sạch bàn thí nghiệm.'); } }, 'Dọn bàn thí nghiệm'));
+      h('button', { type: 'button', class: 'btn small', onclick: function () { tubes.forEach(function (t, i) { S.clear(t); pred.invalidate(i); resetView(i); }); refresh(); say('Đã dọn sạch bàn thí nghiệm.'); } }, 'Dọn bàn thí nghiệm'));
 
     var area2 = h('section', { class: 'card area2', 'aria-labelledby': 'h-a2' },
       h('h2', { id: 'h-a2' }, h('span', { class: 'area-no', text: '2' }), 'Bàn thí nghiệm'),
-      global, els.canvas, els.status, tubeSel,
+      global, els.canvas, els.status, tubeSel, els.predictHost, els.reqLabel,
       h('div', { class: 'bench-ctrl' }, els.btnStart, els.btnPause, els.btnResume, els.btnReset, els.btnClear));
 
     /* ---- Khu vực 3: kết quả ---- */
@@ -2531,6 +2946,7 @@ input.num { width: 130px; }
       h('div', { class: 'chart-legend', id: 'chart-legend' }),
       els.btnQuiz);
 
+    els.seriesHost = h('div', { class: 'series-host' });
     var grid = h('div', { class: 'lab-grid' }, area1, area2, area3);
 
     /* ---- nhiệm vụ thực hành và bài tập sau thí nghiệm ---- */
@@ -2547,10 +2963,13 @@ input.num { width: 130px; }
       els.tasks);
     els.quizHost = h('section', { class: 'card quiz-host', id: 'lab-quiz', hidden: true });
 
+    container.appendChild(els.seriesHost);
     container.appendChild(grid);
     container.appendChild(tasksCard);
     container.appendChild(els.quizHost);
 
+    pred = CL.predict.create(els.predictHost, { tubes: function () { return tubes; }, selected: function () { return selected; }, say: say, refreshButtons: function () { updateButtons(); } });
+    ser = CL.series.create(els.seriesHost, { tubes: function () { return tubes; }, selected: function () { return selected; }, assignMetal: function (id) { assign(selected, 'metal', id); }, colors: TUBE_COLORS });
     bindCanvas();
     bindChips();
     sizeCanvas();
@@ -2602,7 +3021,8 @@ input.num { width: 130px; }
     var t = tubes[i];
     if (t.status === 'done') { say('Ống đã kết thúc. Bấm “Đặt lại ống” để làm lại.'); return; }
     if (t.status === 'paused') { S.resume(t); return; }
-    if (t.status !== 'ready') { say('Cần có đủ kim loại và axit trong ống ' + (i + 1) + ' trước khi bắt đầu.'); return; }
+    if (t.status !== 'ready') { say('Cần có đủ kim loại và acid trong ống ' + (i + 1) + ' trước khi bắt đầu.'); return; }
+    if (pred.required() && !pred.isLocked(i)) { say('Hãy dự đoán trước ở khung “Khung dự đoán” rồi bấm “Khóa dự đoán” trước khi bắt đầu ống ' + (i + 1) + '.'); return; }
     views[i].hist = []; views[i].lastSample = -1;
     S.start(t); say('Ống ' + (i + 1) + ' bắt đầu phản ứng. Quan sát hiện tượng ở khu vực 3.');
     refresh();
@@ -2610,14 +3030,14 @@ input.num { width: 130px; }
   function pauseTube(i) { S.pause(tubes[i]); refresh(); }
   function resumeTube(i) { S.resume(tubes[i]); refresh(); }
   function startAll() {
-    var n = 0;
-    tubes.forEach(function (t, i) { if (t.status === 'ready') { views[i].hist = []; views[i].lastSample = -1; S.start(t); n++; } });
-    say(n ? 'Đã bắt đầu ' + n + ' ống.' : 'Chưa có ống nào sẵn sàng (cần đủ kim loại và axit).');
+    var n = 0, blocked = 0;
+    tubes.forEach(function (t, i) { if (t.status === 'ready' && pred.required() && !pred.isLocked(i)) { blocked++; return; } if (t.status === 'ready') { views[i].hist = []; views[i].lastSample = -1; S.start(t); n++; } });
+    say(n ? 'Đã bắt đầu ' + n + ' ống.' + (blocked ? ' ' + blocked + ' ống chưa khóa dự đoán nên chưa chạy.' : '') : (blocked ? 'Hãy khóa dự đoán cho từng ống trước (hoặc tắt “Bắt buộc dự đoán”).' : 'Chưa có ống nào sẵn sàng (cần đủ kim loại và acid).'));
     refresh();
   }
   function loadDemo() {
     var demo = ['Mg', 'Zn', 'Fe', 'Cu'];
-    tubes.forEach(function (t, i) { S.clear(t); resetView(i); S.setMetal(t, demo[i]); S.setAcid(t, 'HCl'); t.massG = 0.5; t.volMl = 10; t.conc = 1; t.tempC = 25; views[i].drop = 0; views[i].fill = 0; });
+    tubes.forEach(function (t, i) { S.clear(t); pred.invalidate(i); resetView(i); S.setMetal(t, demo[i]); S.setAcid(t, 'HCl'); t.massG = 0.5; t.volMl = 10; t.conc = 1; t.tempC = 25; views[i].drop = 0; views[i].fill = 0; });
     refresh(); say('Đã nạp 4 ống: Mg, Zn, Fe, Cu cùng HCl 1M, 0,5 g, 10 mL, 25 °C. Bấm “Bắt đầu tất cả” để so sánh.');
   }
 
@@ -2667,7 +3087,7 @@ input.num { width: 130px; }
     }
     tubes.forEach(function (t, i) { advanceView(t, views[i], dtReal, i); });
     draw();
-    if (ts - lastPanel > 250) { lastPanel = ts; renderResult(); drawChart(); updateButtons(); }
+    if (ts - lastPanel > 250) { lastPanel = ts; pred.tick(); renderResult(); drawChart(); updateButtons(); }
     if (ts - lastTask > 700) { lastTask = ts; updateTasks(); }
     requestAnimationFrame(frame);
   }
@@ -2747,7 +3167,7 @@ input.num { width: 130px; }
     var kind = t.metalId === 'Cu' ? 'flakes' : (t.metalId === 'Fe' || t.metalId === 'Zn' ? 'grains' : 'chunk');
     var seed = (i + 1) * 17 + t.metalId.charCodeAt(0);
     c.save();
-    /* lớp oxit (Al): viền mờ quanh mẫu, tan dần khi hết thời gian ủ */
+    /* lớp oxide (Al): viền mờ quanh mẫu, tan dần khi hết thời gian ủ */
     if (t.metalId === 'Al' && t.induction > 0) {
       c.beginPath(); c.arc(g.cx, cy, r + 2.5, 0, 6.283); c.strokeStyle = 'rgba(150,160,170,0.75)'; c.lineWidth = 3; c.stroke();
     }
@@ -2862,7 +3282,7 @@ input.num { width: 130px; }
       c.fillText('H₂: ' + U.fmt(S.gasMl(t), 0) + ' mL', cx, 455);
     }
     if (hot) { c.fillStyle = '#d2561a'; c.font = 'bold 12px "Segoe UI", Roboto, sans-serif'; c.fillText('tỏa nhiệt', cx, 28); }
-    if (t.metalId === 'Al' && t.induction > 0 && t.status === 'running') { c.fillStyle = '#6a7683'; c.font = '12px "Segoe UI", Roboto, sans-serif'; c.fillText('axit đang hòa tan lớp oxit…', cx, 28); }
+    if (t.metalId === 'Al' && t.induction > 0 && t.status === 'running') { c.fillStyle = '#6a7683'; c.font = '12px "Segoe UI", Roboto, sans-serif'; c.fillText('acid đang hòa tan lớp oxide…', cx, 28); }
     if (t.status === 'empty') { c.fillStyle = 'rgba(80,100,120,0.55)'; c.font = '13px "Segoe UI", Roboto, sans-serif'; c.fillText('kéo hóa chất vào', cx, 150); }
   }
 
@@ -2935,14 +3355,15 @@ input.num { width: 130px; }
     if (!edit) note = 'Ống đang/đã chạy: bấm “Đặt lại ống” để đổi thông số.';
     else if (t.metalId && D.metals[t.metalId]) {
       var nM = t.massG / D.metals[t.metalId].M;
-      note = 'n(' + t.metalId + ') = ' + U.fmt(nM, 4) + ' mol' + (t.acidId ? '; n(axit) = ' + U.fmt(t.conc * t.volMl / 1000, 4) + ' mol' : '') + '. Axit loãng: nồng độ tối đa 3 M.';
-    } else note = 'Axit loãng: nồng độ tối đa 3 M.';
+      note = 'n(' + t.metalId + ') = ' + U.fmt(nM, 4) + ' mol' + (t.acidId ? '; n(acid) = ' + U.fmt(t.conc * t.volMl / 1000, 4) + ' mol' : '') + '. Acid loãng: nồng độ tối đa 3 M.';
+    } else note = 'Acid loãng: nồng độ tối đa 3 M.';
     els.paramNote.textContent = note;
   }
 
   function updateButtons() {
     var t = tubes[selected];
-    els.btnStart.disabled = !(t.status === 'ready');
+    els.btnStart.disabled = !(t.status === 'ready' && (!pred.required() || pred.isLocked(selected)));
+    els.btnStart.title = (t.status === 'ready' && pred.required() && !pred.isLocked(selected)) ? 'Hãy khóa dự đoán trước' : '';
     els.btnPause.disabled = t.status !== 'running';
     els.btnResume.disabled = t.status !== 'paused';
     els.btnReset.disabled = t.status === 'empty' || t.status === 'ready';
@@ -2950,6 +3371,7 @@ input.num { width: 130px; }
     els.btnQuiz.disabled = !(t.metalId && t.acidId && (t.status === 'done'));
     els.btnQuiz.title = els.btnQuiz.disabled ? 'Hãy chạy thí nghiệm của ống này đến khi kết thúc' : '';
     Array.prototype.forEach.call(els.tubeBtns.children, function (b, i) { var s = tubes[i].status; b.dataset.state = s; });
+    if (pred) pred.render(); if (ser) ser.update();
   }
 
   function renderResult() {
@@ -2957,7 +3379,7 @@ input.num { width: 130px; }
     var t = tubes[selected], parts = [];
     parts.push('<div class="res-title">Ống ' + (selected + 1) + (t.metalId && t.acidId ? ': ' + D.metals[t.metalId].name + ' + ' + D.acids[t.acidId].name : '') + '</div>');
     if (!t.metalId || !t.acidId) {
-      parts.push('<p class="muted">Hãy thả một kim loại và rót một dung dịch axit vào ống này. Dự đoán hiện tượng trước khi bấm “Bắt đầu phản ứng”.</p>');
+      parts.push('<p class="muted">Hãy thả một kim loại và rót một dung dịch acid vào ống này. Sau đó hãy dự đoán ở khung dự đoán trước khi bấm “Bắt đầu phản ứng”.</p>');
       els.result.innerHTML = parts.join(''); return;
     }
     var metal = D.metals[t.metalId], acid = D.acids[t.acidId], rx = R.getReaction(t.metalId, t.acidId);
@@ -2965,7 +3387,7 @@ input.num { width: 130px; }
     parts.push('<h4>Chất tham gia</h4><ul><li>' + metal.name + ' (' + metal.symbol + '): ' + U.fmt(t.massG, 2) + ' g = ' + U.fmt(nM, 4) + ' mol</li>' +
       '<li>Dung dịch ' + acid.formulaHtml + ' loãng: ' + U.fmt(t.volMl, 0) + ' mL, ' + U.fmt(t.conc, 1) + ' M = ' + U.fmt(nA, 4) + ' mol; nhiệt độ ' + t.tempC + '&nbsp;°C</li></ul>');
     if (t.status === 'ready') {
-      parts.push('<p class="predict">🤔 <b>Dự đoán:</b> kim loại này có phản ứng với axit không? Nếu có, em kì vọng thấy hiện tượng gì? Bấm <b>Bắt đầu phản ứng</b> để kiểm chứng.</p>');
+      parts.push('<p class="predict">🤔 Hoàn thành <b>khung dự đoán</b> (dưới bàn thí nghiệm), khóa dự đoán rồi bấm <b>Bắt đầu phản ứng</b> để kiểm chứng.</p>');
       els.result.innerHTML = parts.join(''); return;
     }
     parts.push('<h4>Hiện tượng quan sát</h4>');
@@ -2977,8 +3399,8 @@ input.num { width: 130px; }
       var vH2 = S.gasMl(t), rateMl = t.rate * D.VM.dkc * 1000 * rx.ratio.h2 * 1;
       parts.push('<ul class="prod"><li>Khí H<sub>2</sub>: ' + U.fmt(t.nH2, 4) + ' mol ≈ <b>' + U.fmt(vH2, 1) + ' mL</b> (25&nbsp;°C, 1 bar)' + (t.status === 'running' ? ' · tốc độ thoát khí ≈ ' + U.fmt(t.rate * rx.ratio.h2 * D.VM.dkc * 1000, 2) + ' mL/s (mô phỏng)' : '') + '</li>' +
         '<li>Muối ' + rx.salt.formulaHtml + ' (' + rx.salt.name + '): ' + U.fmt(t.nSalt, 4) + ' mol ≈ ' + U.fmt(t.nSalt * rx.salt.M, 3) + ' g</li>' +
-        '<li>' + metal.symbol + ' còn lại: ' + U.fmt(t.nMetal, 4) + ' mol · axit còn lại: ' + U.fmt(t.nAcid, 4) + ' mol</li></ul>');
-    } else parts.push('<ul class="prod"><li>Không có sản phẩm: ' + metal.symbol + ' và axit giữ nguyên (' + U.fmt(nM, 4) + ' mol và ' + U.fmt(nA, 4) + ' mol).</li></ul>');
+        '<li>' + metal.symbol + ' còn lại: ' + U.fmt(t.nMetal, 4) + ' mol · acid còn lại: ' + U.fmt(t.nAcid, 4) + ' mol</li></ul>');
+    } else parts.push('<ul class="prod"><li>Không có sản phẩm: ' + metal.symbol + ' và acid giữ nguyên (' + U.fmt(nM, 4) + ' mol và ' + U.fmt(nA, 4) + ' mol).</li></ul>');
     parts.push('<h4>Giải thích bản chất</h4><p>' + rx.why + '</p><p class="micro">' + R.microNote(t.metalId) + '</p>');
     if (t.status === 'done') {
       var con = R.conclusion(t);
@@ -3019,7 +3441,7 @@ input.num { width: 130px; }
    * ------------------------------------------------------------------ */
   CL.lab = {
     init: build,
-    api: { tubes: function () { return tubes; }, assign: assign, select: selectTube, start: startTube, startAll: startAll, setSpeed: function (s) { speed = s; }, loadDemo: loadDemo, ctx: ctx, openQuiz: openQuizForTube }
+    api: { tubes: function () { return tubes; }, assign: assign, select: selectTube, start: startTube, startAll: startAll, setSpeed: function (s) { speed = s; }, loadDemo: loadDemo, ctx: ctx, openQuiz: openQuizForTube, pred: function () { return pred; } }
   };
 })(window);
 
@@ -3037,7 +3459,7 @@ input.num { width: 130px; }
   function showTab(name) {
     document.querySelectorAll('.tab-btn').forEach(function (b) { b.setAttribute('aria-selected', b.dataset.tab === name ? 'true' : 'false'); b.classList.toggle('active', b.dataset.tab === name); });
     document.querySelectorAll('.tab-panel').forEach(function (p) { p.hidden = p.id !== 'tab-' + name; });
-    if (!built[name]) { built[name] = true; if (name === 'practice') buildPractice(); if (name === 'calc') buildCalc(); }
+    if (!built[name]) { built[name] = true; if (name === 'practice') buildPractice(); if (name === 'calc') buildCalc(); if (name === 'teacher') CL.teacher.build(document.getElementById('tab-teacher')); }
     if (name === 'progress') buildProgress();
     try { history.replaceState(null, '', '#' + name); } catch (e) { /* bỏ qua */ }
   }
@@ -3098,7 +3520,7 @@ input.num { width: 130px; }
   function buildCalc() {
     var root = document.getElementById('tab-calc');
     root.appendChild(h('div', { class: 'card calc-intro' },
-      h('h2', { text: 'Ngân hàng bài tập tính toán – kim loại tác dụng với axit loãng' }),
+      h('h2', { text: 'Ngân hàng bài tập tính toán – kim loại tác dụng với acid loãng' }),
       h('p', { html: 'Gồm <b>12 dạng</b> từ cơ bản đến nâng cao. Mỗi dạng có lý thuyết trọng tâm, phương pháp giải, công thức, ví dụ mẫu, bài tập tương tác (số liệu tự thay đổi mỗi lần), lời giải chi tiết và những lỗi thường gặp. Khi đề cho <b>25&nbsp;°C, 1 bar</b> dùng V<sub>m</sub> = <b>24,79 L/mol</b>; khi đề cho đktc dùng <b>22,4 L/mol</b>.' })));
     var levelName = { 1: 'Cơ bản', 2: 'Vận dụng', 3: 'Nâng cao' };
     B.forms.forEach(function (f) {
@@ -3154,7 +3576,7 @@ input.num { width: 130px; }
   }
 
   var start = (location.hash || '').replace('#', '');
-  showTab(['lab', 'practice', 'calc', 'progress'].indexOf(start) >= 0 ? start : 'lab');
+  showTab(['lab', 'practice', 'calc', 'progress', 'teacher'].indexOf(start) >= 0 ? start : 'lab');
 })();
 
 </script>
